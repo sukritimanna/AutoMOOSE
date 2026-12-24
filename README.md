@@ -232,7 +232,7 @@ Full documentation is available at **[automoose.readthedocs.io](https://automoos
 If you use AutoMOOSE in your research, please cite both papers:
 
 1. S. Manna, H. Chan and S. K. R. S. Sankaranarayanan, "AutoMOOSE: An Agentic AI for Autonomous Phase-Field Simulation", *Digital Discovery* (in revision, 2026); preprint [arXiv:2603.20986](https://arxiv.org/abs/2603.20986).
-2. S. Manna, H. Chan and S. K. R. S. Sankaranarayanan, "AutoMOOSE: Use Case and Logical Views of Agentic Phase-Field Simulation Software", *Software Impacts* (under review, 2026).
+2. S. Manna, H. Chan and S. K. R. S. Sankaranarayanan, "AutoMOOSE: Use Case and Logical Views of Agentic Phase-Field Simulation Software", *Software Impacts* (under review, 2026); preprint [arXiv:2608.20571](https://arxiv.org/abs/2608.20571).
 
 ```bibtex
 @article{manna2026automoose,
@@ -248,9 +248,11 @@ If you use AutoMOOSE in your research, please cite both papers:
 @article{manna2026automoose_software,
   title   = {{AutoMOOSE}: Use Case and Logical Views of Agentic Phase-Field Simulation Software},
   author  = {Manna, Sukriti and Chan, Henry and Sankaranarayanan, Subramanian K. R. S.},
-  journal = {Software Impacts},
-  year    = {2026},
-  note    = {Under review}
+  journal       = {Software Impacts},
+  year          = {2026},
+  note          = {Under review},
+  eprint        = {2608.20571},
+  archivePrefix = {arXiv}
 }
 ```
 
