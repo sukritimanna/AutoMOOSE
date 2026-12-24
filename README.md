@@ -256,7 +256,7 @@ If you use AutoMOOSE in your research, please cite both papers:
 }
 ```
 
-The version described in both papers is release v1.1.2 (tag `v1.1.2`, commit `4e45a0f`).
+The version described in both papers is release v1.1.3 (tag `v1.1.3`, commit `a14f31c`). The evaluation data behind the second revisions (Architect planning, input-generation baselines) are in `validation/planning/` and `validation/baselines_r2/`.
 
 ---
 

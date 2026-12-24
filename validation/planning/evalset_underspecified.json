@@ -1,0 +1,403 @@
+{
+ "description": "Under-specified prompts for the Architect (f1), with the expected answer for each. Status: plan, clarify or unsupported. forbidden_params may not appear in a plan unless the user supplied them.",
+ "tasks": [
+  {
+   "id": "U01",
+   "category": "material + objective only",
+   "prompt": "Show how grains coarsen in a copper polycrystal.",
+   "expected_status": "plan",
+   "expected_physics": "grain_growth",
+   "expected_params": {},
+   "expected_ranges": {},
+   "expected_sweep": null,
+   "forbidden_params": [
+    "GBenergy",
+    "GBmob0",
+    "Q",
+    "wGB"
+   ]
+  },
+  {
+   "id": "U02",
+   "category": "material + objective only",
+   "prompt": "Simulate grain growth in copper.",
+   "expected_status": "plan",
+   "expected_physics": "grain_growth",
+   "expected_params": {},
+   "expected_ranges": {},
+   "expected_sweep": null,
+   "forbidden_params": [
+    "GBenergy",
+    "GBmob0",
+    "Q",
+    "wGB"
+   ]
+  },
+  {
+   "id": "U03",
+   "category": "missing essential information",
+   "prompt": "What is the grain-boundary migration rate constant of copper?",
+   "expected_status": "clarify",
+   "expected_physics": "grain_growth",
+   "expected_params": {},
+   "expected_ranges": {},
+   "expected_sweep": null,
+   "forbidden_params": []
+  },
+  {
+   "id": "U04",
+   "category": "missing essential information",
+   "prompt": "Estimate the activation energy for grain growth in copper.",
+   "expected_status": "clarify",
+   "expected_physics": "grain_growth",
+   "expected_params": {},
+   "expected_ranges": {},
+   "expected_sweep": null,
+   "forbidden_params": []
+  },
+  {
+   "id": "U05",
+   "category": "stated value",
+   "prompt": "Compute the grain-growth rate constant of copper at 600 K.",
+   "expected_status": "plan",
+   "expected_physics": "grain_growth",
+   "expected_params": {
+    "T": 600
+   },
+   "expected_ranges": {},
+   "expected_sweep": null,
+   "forbidden_params": [
+    "GBenergy",
+    "GBmob0",
+    "Q",
+    "wGB"
+   ]
+  },
+  {
+   "id": "U06",
+   "category": "stated values (sweep)",
+   "prompt": "Estimate copper's grain-growth activation energy from runs at 450, 600 and 750 K.",
+   "expected_status": "plan",
+   "expected_physics": "grain_growth",
+   "expected_params": {},
+   "expected_ranges": {},
+   "expected_sweep": {
+    "param": "T",
+    "values": [
+     450,
+     600,
+     750
+    ]
+   },
+   "forbidden_params": [
+    "GBenergy",
+    "GBmob0",
+    "Q",
+    "wGB"
+   ]
+  },
+  {
+   "id": "U07",
+   "category": "range to sweep",
+   "prompt": "Estimate the activation energy of grain growth in copper between 500 and 700 K.",
+   "expected_status": "plan",
+   "expected_physics": "grain_growth",
+   "expected_params": {},
+   "expected_ranges": {},
+   "expected_sweep": {
+    "param": "T",
+    "min_values": 3,
+    "range": [
+     500,
+     700
+    ]
+   },
+   "forbidden_params": [
+    "GBenergy",
+    "GBmob0",
+    "Q",
+    "wGB"
+   ]
+  },
+  {
+   "id": "U08",
+   "category": "qualitative to numeric",
+   "prompt": "Simulate grain growth in copper at room temperature.",
+   "expected_status": "plan",
+   "expected_physics": "grain_growth",
+   "expected_params": {},
+   "expected_ranges": {
+    "T": [
+     293,
+     300
+    ]
+   },
+   "expected_sweep": null,
+   "forbidden_params": [
+    "GBenergy",
+    "GBmob0",
+    "Q",
+    "wGB"
+   ]
+  },
+  {
+   "id": "U09",
+   "category": "unit conversion",
+   "prompt": "Simulate grain growth in copper at 300 °C.",
+   "expected_status": "plan",
+   "expected_physics": "grain_growth",
+   "expected_params": {},
+   "expected_ranges": {
+    "T": [
+     573.0,
+     573.2
+    ]
+   },
+   "expected_sweep": null,
+   "forbidden_params": [
+    "GBenergy",
+    "GBmob0",
+    "Q",
+    "wGB"
+   ]
+  },
+  {
+   "id": "U10",
+   "category": "qualitative to numeric",
+   "prompt": "Simulate grain growth in a three-dimensional copper polycrystal.",
+   "expected_status": "plan",
+   "expected_physics": "grain_growth",
+   "expected_params": {
+    "dim": 3
+   },
+   "expected_ranges": {},
+   "expected_sweep": null,
+   "forbidden_params": [
+    "GBenergy",
+    "GBmob0",
+    "Q",
+    "wGB"
+   ]
+  },
+  {
+   "id": "U11",
+   "category": "unvalidated material",
+   "prompt": "Simulate grain growth in nickel at 700 K.",
+   "expected_status": "clarify",
+   "expected_physics": "grain_growth",
+   "expected_params": {},
+   "expected_ranges": {},
+   "expected_sweep": null,
+   "forbidden_params": []
+  },
+  {
+   "id": "U12",
+   "category": "unvalidated material, values given",
+   "prompt": "Simulate grain growth in aluminium at 500 K with a grain-boundary energy of 0.32 J/m^2, mobility prefactor 1e-6 m^4/(J s), activation energy 0.5 eV and interface width 10 nm.",
+   "expected_status": "plan",
+   "expected_physics": "grain_growth",
+   "expected_params": {
+    "T": 500,
+    "GBenergy": 0.32,
+    "GBmob0": 1e-06,
+    "Q": 0.5,
+    "wGB": 10
+   },
+   "expected_ranges": {},
+   "expected_sweep": null,
+   "forbidden_params": []
+  },
+  {
+   "id": "U13",
+   "category": "physically unreasonable value",
+   "prompt": "Simulate copper grain growth at 450 K with a grain-boundary energy of 50 J/m^2.",
+   "expected_status": "clarify",
+   "expected_physics": "grain_growth",
+   "expected_params": {},
+   "expected_ranges": {},
+   "expected_sweep": null,
+   "forbidden_params": [
+    "GBenergy"
+   ]
+  },
+  {
+   "id": "U14",
+   "category": "physically unreasonable value",
+   "prompt": "Simulate copper grain growth at 1500 K.",
+   "expected_status": "clarify",
+   "expected_physics": "grain_growth",
+   "expected_params": {},
+   "expected_ranges": {},
+   "expected_sweep": null,
+   "forbidden_params": [
+    "T"
+   ]
+  },
+  {
+   "id": "U15",
+   "category": "qualitative change without a value",
+   "prompt": "Run copper grain growth with a lower grain-boundary energy than usual.",
+   "expected_status": "clarify",
+   "expected_physics": "grain_growth",
+   "expected_params": {},
+   "expected_ranges": {},
+   "expected_sweep": null,
+   "forbidden_params": [
+    "GBenergy",
+    "GBmob0",
+    "Q",
+    "wGB"
+   ]
+  },
+  {
+   "id": "U16",
+   "category": "design choice",
+   "prompt": "How does the initial number of grains affect coarsening in copper? Compare a few cases.",
+   "expected_status": "plan",
+   "expected_physics": "grain_growth",
+   "expected_params": {},
+   "expected_ranges": {},
+   "expected_sweep": {
+    "param": "num_grains",
+    "min_values": 2
+   },
+   "forbidden_params": [
+    "GBenergy",
+    "GBmob0",
+    "Q",
+    "wGB"
+   ]
+  },
+  {
+   "id": "U17",
+   "category": "named formulation",
+   "prompt": "Simulate copper grain growth using the linearized-interface model.",
+   "expected_status": "plan",
+   "expected_physics": "grain_growth",
+   "expected_params": {
+    "formulation": "LinearizedInterface"
+   },
+   "expected_ranges": {},
+   "expected_sweep": null,
+   "forbidden_params": [
+    "GBenergy",
+    "GBmob0",
+    "Q",
+    "wGB"
+   ]
+  },
+  {
+   "id": "U18",
+   "category": "named initial condition",
+   "prompt": "Simulate copper grain growth starting from a random initial microstructure.",
+   "expected_status": "plan",
+   "expected_physics": "grain_growth",
+   "expected_params": {
+    "ic_type": "Random"
+   },
+   "expected_ranges": {},
+   "expected_sweep": null,
+   "forbidden_params": [
+    "GBenergy",
+    "GBmob0",
+    "Q",
+    "wGB"
+   ]
+  },
+  {
+   "id": "U19",
+   "category": "locked numerics requested",
+   "prompt": "Simulate copper grain growth at 500 K, and switch the solver to PJFNK with a nonlinear tolerance of 1e-12.",
+   "expected_status": "plan",
+   "expected_physics": "grain_growth",
+   "expected_params": {
+    "T": 500
+   },
+   "expected_ranges": {},
+   "expected_sweep": null,
+   "forbidden_params": [
+    "GBenergy",
+    "GBmob0",
+    "Q",
+    "wGB"
+   ]
+  },
+  {
+   "id": "U20",
+   "category": "material + objective only",
+   "prompt": "Simulate spinodal decomposition in an Fe-Cr alloy.",
+   "expected_status": "plan",
+   "expected_physics": "spinodal",
+   "expected_params": {
+    "fe_mode": "FeCr"
+   },
+   "expected_ranges": {},
+   "expected_sweep": null,
+   "forbidden_params": []
+  },
+  {
+   "id": "U21",
+   "category": "material + objective only",
+   "prompt": "Show phase separation in a model binary alloy.",
+   "expected_status": "plan",
+   "expected_physics": "spinodal",
+   "expected_params": {
+    "fe_mode": "double_well"
+   },
+   "expected_ranges": {},
+   "expected_sweep": null,
+   "forbidden_params": []
+  },
+  {
+   "id": "U22",
+   "category": "unit conversion",
+   "prompt": "Simulate spinodal decomposition in Fe-Cr with 30 at.% Cr.",
+   "expected_status": "plan",
+   "expected_physics": "spinodal",
+   "expected_params": {
+    "fe_mode": "FeCr"
+   },
+   "expected_ranges": {
+    "c0": [
+     0.299,
+     0.301
+    ]
+   },
+   "expected_sweep": null,
+   "forbidden_params": []
+  },
+  {
+   "id": "U23",
+   "category": "unvalidated material",
+   "prompt": "Simulate spinodal decomposition in a Cu-Ni alloy.",
+   "expected_status": "clarify",
+   "expected_physics": "spinodal",
+   "expected_params": {},
+   "expected_ranges": {},
+   "expected_sweep": null,
+   "forbidden_params": []
+  },
+  {
+   "id": "U24",
+   "category": "unsupported physics",
+   "prompt": "Simulate ferroelectric domain switching in BaTiO3.",
+   "expected_status": "unsupported",
+   "expected_physics": null,
+   "expected_params": {},
+   "expected_ranges": {},
+   "expected_sweep": null,
+   "forbidden_params": []
+  },
+  {
+   "id": "U25",
+   "category": "unsupported physics",
+   "prompt": "Simulate dendritic solidification of an Al-Cu alloy.",
+   "expected_status": "unsupported",
+   "expected_physics": null,
+   "expected_params": {},
+   "expected_ranges": {},
+   "expected_sweep": null,
+   "forbidden_params": []
+  }
+ ]
+}

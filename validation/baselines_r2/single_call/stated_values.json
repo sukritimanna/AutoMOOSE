@@ -1,0 +1,1810 @@
+[
+ {
+  "model": "opus55",
+  "task": "C1",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   450.0
+  ],
+  "Nfound": [
+   20.0
+  ],
+  "out": 3097
+ },
+ {
+  "model": "sonnet55",
+  "task": "C1",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   450.0
+  ],
+  "Nfound": [
+   20.0
+  ],
+  "out": 3199
+ },
+ {
+  "model": "gpt55",
+  "task": "C1",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   450.0
+  ],
+  "Nfound": [
+   20.0
+  ],
+  "out": 6944
+ },
+ {
+  "model": "gpt54",
+  "task": "C1",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   450.0
+  ],
+  "Nfound": [
+   20.0,
+   20.0
+  ],
+  "out": 2665
+ },
+ {
+  "model": "opus55",
+  "task": "C2",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   475.0
+  ],
+  "Nfound": [
+   20.0
+  ],
+  "out": 2751
+ },
+ {
+  "model": "opus55",
+  "task": "C3",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   500.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 2920
+ },
+ {
+  "model": "sonnet55",
+  "task": "C2",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   475.0
+  ],
+  "Nfound": [
+   20.0
+  ],
+  "out": 4245
+ },
+ {
+  "model": "sonnet55",
+  "task": "C3",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   500.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 2594
+ },
+ {
+  "model": "gpt54",
+  "task": "C2",
+  "rep": 0,
+  "T": true,
+  "N": false,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": false,
+  "Tfound": [
+   475.0
+  ],
+  "Nfound": [],
+  "out": 5246
+ },
+ {
+  "model": "gpt54",
+  "task": "C3",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   500.0
+  ],
+  "Nfound": [
+   50.0,
+   50.0
+  ],
+  "out": 9330
+ },
+ {
+  "model": "gpt55",
+  "task": "C2",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   475.0
+  ],
+  "Nfound": [
+   20.0
+  ],
+  "out": 4075
+ },
+ {
+  "model": "gpt55",
+  "task": "C3",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   500.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 6230
+ },
+ {
+  "model": "opus55",
+  "task": "C4",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   525.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 2854
+ },
+ {
+  "model": "gpt54",
+  "task": "C4",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   525.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 2974
+ },
+ {
+  "model": "sonnet55",
+  "task": "C4",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   525.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 3423
+ },
+ {
+  "model": "gpt55",
+  "task": "C4",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   525.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 3645
+ },
+ {
+  "model": "opus55",
+  "task": "C5",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   550.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 3463
+ },
+ {
+  "model": "opus55",
+  "task": "C6",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   500.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 2622
+ },
+ {
+  "model": "sonnet55",
+  "task": "C5",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   550.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 4034
+ },
+ {
+  "model": "sonnet55",
+  "task": "C6",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   500.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 4249
+ },
+ {
+  "model": "opus55",
+  "task": "C7",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   450.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 3244
+ },
+ {
+  "model": "sonnet55",
+  "task": "C7",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   450.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 3508
+ },
+ {
+  "model": "gpt54",
+  "task": "C5",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   550.0,
+   550.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 10743
+ },
+ {
+  "model": "gpt54",
+  "task": "C6",
+  "rep": 0,
+  "T": false,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": false,
+  "Tfound": [],
+  "Nfound": [
+   100.0
+  ],
+  "out": 873
+ },
+ {
+  "model": "gpt54",
+  "task": "C7",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   450.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 523
+ },
+ {
+  "model": "gpt55",
+  "task": "C5",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   550.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 6272
+ },
+ {
+  "model": "gpt55",
+  "task": "C6",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   500.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 6233
+ },
+ {
+  "model": "opus55",
+  "task": "C8",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   525.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 3024
+ },
+ {
+  "model": "sonnet55",
+  "task": "C8",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   525.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 3582
+ },
+ {
+  "model": "gpt54",
+  "task": "C8",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   525.0
+  ],
+  "Nfound": [
+   100.0,
+   100.0
+  ],
+  "out": 1648
+ },
+ {
+  "model": "gpt54",
+  "task": "C1",
+  "rep": 1,
+  "T": true,
+  "N": false,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": false,
+  "Tfound": [
+   450.0
+  ],
+  "Nfound": [],
+  "out": 1672
+ },
+ {
+  "model": "opus55",
+  "task": "C1",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   450.0
+  ],
+  "Nfound": [
+   20.0
+  ],
+  "out": 2448
+ },
+ {
+  "model": "sonnet55",
+  "task": "C1",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   450.0
+  ],
+  "Nfound": [
+   20.0
+  ],
+  "out": 3292
+ },
+ {
+  "model": "gpt54",
+  "task": "C2",
+  "rep": 1,
+  "T": false,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": false,
+  "Tfound": [],
+  "Nfound": [
+   20.0
+  ],
+  "out": 3380
+ },
+ {
+  "model": "opus55",
+  "task": "C2",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   475.0
+  ],
+  "Nfound": [
+   20.0
+  ],
+  "out": 3054
+ },
+ {
+  "model": "gpt55",
+  "task": "C7",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   450.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 5615
+ },
+ {
+  "model": "sonnet55",
+  "task": "C2",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   475.0
+  ],
+  "Nfound": [
+   20.0
+  ],
+  "out": 3356
+ },
+ {
+  "model": "gpt54",
+  "task": "C3",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   500.0
+  ],
+  "Nfound": [
+   50.0,
+   50.0
+  ],
+  "out": 4485
+ },
+ {
+  "model": "opus55",
+  "task": "C3",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   500.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 3033
+ },
+ {
+  "model": "sonnet55",
+  "task": "C3",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   500.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 3531
+ },
+ {
+  "model": "gpt54",
+  "task": "C4",
+  "rep": 1,
+  "T": true,
+  "N": false,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": false,
+  "Tfound": [
+   525.0,
+   525.0
+  ],
+  "Nfound": [],
+  "out": 6424
+ },
+ {
+  "model": "opus55",
+  "task": "C4",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   525.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 3625
+ },
+ {
+  "model": "sonnet55",
+  "task": "C4",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   525.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 3186
+ },
+ {
+  "model": "gpt55",
+  "task": "C8",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   525.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 5688
+ },
+ {
+  "model": "opus55",
+  "task": "C5",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   550.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 3038
+ },
+ {
+  "model": "sonnet55",
+  "task": "C5",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   550.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 3491
+ },
+ {
+  "model": "gpt54",
+  "task": "C5",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   550.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 9078
+ },
+ {
+  "model": "opus55",
+  "task": "C6",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   500.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 2704
+ },
+ {
+  "model": "sonnet55",
+  "task": "C6",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   500.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 3747
+ },
+ {
+  "model": "gpt55",
+  "task": "C1",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   450.0
+  ],
+  "Nfound": [
+   20.0
+  ],
+  "out": 6816
+ },
+ {
+  "model": "opus55",
+  "task": "C7",
+  "rep": 1,
+  "T": false,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": false,
+  "Tfound": [],
+  "Nfound": [
+   100.0
+  ],
+  "out": 3446
+ },
+ {
+  "model": "sonnet55",
+  "task": "C7",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   450.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 4496
+ },
+ {
+  "model": "opus55",
+  "task": "C8",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   525.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 2839
+ },
+ {
+  "model": "sonnet55",
+  "task": "C8",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   525.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 3061
+ },
+ {
+  "model": "gpt54",
+  "task": "C6",
+  "rep": 1,
+  "T": false,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": false,
+  "Tfound": [],
+  "Nfound": [
+   100.0
+  ],
+  "out": 16000
+ },
+ {
+  "model": "gpt55",
+  "task": "C2",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   475.0
+  ],
+  "Nfound": [
+   20.0
+  ],
+  "out": 8759
+ },
+ {
+  "model": "opus55",
+  "task": "C1",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   450.0
+  ],
+  "Nfound": [
+   20.0
+  ],
+  "out": 3135
+ },
+ {
+  "model": "sonnet55",
+  "task": "C1",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   450.0
+  ],
+  "Nfound": [
+   20.0
+  ],
+  "out": 3166
+ },
+ {
+  "model": "opus55",
+  "task": "C2",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   475.0
+  ],
+  "Nfound": [
+   20.0
+  ],
+  "out": 2726
+ },
+ {
+  "model": "gpt54",
+  "task": "C7",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   450.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 7726
+ },
+ {
+  "model": "sonnet55",
+  "task": "C2",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   475.0
+  ],
+  "Nfound": [
+   20.0
+  ],
+  "out": 4114
+ },
+ {
+  "model": "opus55",
+  "task": "C3",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   500.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 3371
+ },
+ {
+  "model": "sonnet55",
+  "task": "C3",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   500.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 2481
+ },
+ {
+  "model": "gpt55",
+  "task": "C3",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   500.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 6445
+ },
+ {
+  "model": "opus55",
+  "task": "C4",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   525.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 3011
+ },
+ {
+  "model": "sonnet55",
+  "task": "C4",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   525.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 3855
+ },
+ {
+  "model": "opus55",
+  "task": "C5",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   550.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 2920
+ },
+ {
+  "model": "sonnet55",
+  "task": "C5",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   550.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 2989
+ },
+ {
+  "model": "gpt54",
+  "task": "C8",
+  "rep": 1,
+  "T": false,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": false,
+  "all": false,
+  "Tfound": [],
+  "Nfound": [
+   100.0
+  ],
+  "out": 16000
+ },
+ {
+  "model": "opus55",
+  "task": "C6",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   500.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 3003
+ },
+ {
+  "model": "sonnet55",
+  "task": "C6",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   500.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 2991
+ },
+ {
+  "model": "gpt55",
+  "task": "C4",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   525.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 7007
+ },
+ {
+  "model": "gpt54",
+  "task": "C1",
+  "rep": 2,
+  "T": true,
+  "N": false,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": false,
+  "Tfound": [
+   450.0
+  ],
+  "Nfound": [],
+  "out": 2906
+ },
+ {
+  "model": "sonnet55",
+  "task": "C7",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   450.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 3720
+ },
+ {
+  "model": "opus55",
+  "task": "C7",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   450.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 3575
+ },
+ {
+  "model": "gpt54",
+  "task": "C2",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   475.0
+  ],
+  "Nfound": [
+   20.0,
+   20.0
+  ],
+  "out": 3737
+ },
+ {
+  "model": "gpt55",
+  "task": "C5",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   550.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 4161
+ },
+ {
+  "model": "sonnet55",
+  "task": "C8",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   525.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 3275
+ },
+ {
+  "model": "gpt54",
+  "task": "C3",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   500.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 4484
+ },
+ {
+  "model": "opus55",
+  "task": "C8",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   525.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 3511
+ },
+ {
+  "model": "gpt54",
+  "task": "C4",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   525.0
+  ],
+  "Nfound": [
+   50.0,
+   50.0
+  ],
+  "out": 1258
+ },
+ {
+  "model": "gpt54",
+  "task": "C5",
+  "rep": 2,
+  "T": true,
+  "N": false,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": false,
+  "Tfound": [
+   550.0
+  ],
+  "Nfound": [],
+  "out": 500
+ },
+ {
+  "model": "gpt54",
+  "task": "C6",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   500.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 5872
+ },
+ {
+  "model": "gpt55",
+  "task": "C6",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   500.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 7136
+ },
+ {
+  "model": "gpt54",
+  "task": "C7",
+  "rep": 2,
+  "T": true,
+  "N": false,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": false,
+  "Tfound": [
+   450.0
+  ],
+  "Nfound": [],
+  "out": 3412
+ },
+ {
+  "model": "gpt54",
+  "task": "C8",
+  "rep": 2,
+  "T": false,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": false,
+  "Tfound": [],
+  "Nfound": [
+   100.0
+  ],
+  "out": 564
+ },
+ {
+  "model": "gpt55",
+  "task": "C7",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   450.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 5701
+ },
+ {
+  "model": "gpt55",
+  "task": "C8",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   525.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 6717
+ },
+ {
+  "model": "gpt55",
+  "task": "C1",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   450.0
+  ],
+  "Nfound": [
+   20.0
+  ],
+  "out": 5728
+ },
+ {
+  "model": "gpt55",
+  "task": "C2",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   475.0
+  ],
+  "Nfound": [
+   20.0
+  ],
+  "out": 5223
+ },
+ {
+  "model": "gpt55",
+  "task": "C3",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   500.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 4125
+ },
+ {
+  "model": "gpt55",
+  "task": "C4",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   525.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 5667
+ },
+ {
+  "model": "gpt55",
+  "task": "C5",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   550.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 4664
+ },
+ {
+  "model": "gpt55",
+  "task": "C6",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   500.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 6722
+ },
+ {
+  "model": "gpt55",
+  "task": "C7",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   450.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 5691
+ },
+ {
+  "model": "gpt55",
+  "task": "C8",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   525.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 5220
+ }
+]

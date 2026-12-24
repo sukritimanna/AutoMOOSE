@@ -1,0 +1,96 @@
+{"model": "opus55", "model_id": "claude-opus-5-5", "task": "C1", "rep": 0, "seconds": 37.3, "file": "opus55_C1_r0.i", "usage": {"in": 184, "out": 3097}, "chars": 2118, "from_trial": true}
+{"model": "sonnet55", "model_id": "claude-sonnet-5-5", "task": "C1", "rep": 0, "seconds": 33.8, "file": "sonnet55_C1_r0.i", "usage": {"in": 184, "out": 3199}, "chars": 2196, "from_trial": true}
+{"model": "gpt55", "model_id": "gpt-5.5-2026-04-23", "task": "C1", "rep": 0, "seconds": 88.2, "file": "gpt55_C1_r0.i", "usage": {"in": 113, "out": 6944}, "chars": 1181, "from_trial": true}
+{"model": "gpt54", "model_id": "gpt-5.4-2026-03-05", "task": "C1", "rep": 0, "seconds": 24.8, "file": "gpt54_C1_r0.i", "usage": {"in": 113, "out": 2665}, "chars": 7294, "from_trial": true}
+{"model": "opus55", "model_id": "claude-opus-5-5", "task": "C2", "rep": 0, "seconds": 33.2, "file": "opus55_C2_r0.i", "usage": {"in": 184, "out": 2751}, "chars": 3006}
+{"model": "opus55", "model_id": "claude-opus-5-5", "task": "C3", "rep": 0, "seconds": 33.6, "file": "opus55_C3_r0.i", "usage": {"in": 184, "out": 2920}, "chars": 2739, "from_trial": true}
+{"model": "sonnet55", "model_id": "claude-sonnet-5-5", "task": "C2", "rep": 0, "seconds": 41.6, "file": "sonnet55_C2_r0.i", "usage": {"in": 184, "out": 4245}, "chars": 2704}
+{"model": "sonnet55", "model_id": "claude-sonnet-5-5", "task": "C3", "rep": 0, "seconds": 29.8, "file": "sonnet55_C3_r0.i", "usage": {"in": 184, "out": 2594}, "chars": 2019, "from_trial": true}
+{"model": "gpt54", "model_id": "gpt-5.4-2026-03-05", "task": "C2", "rep": 0, "seconds": 42.6, "file": "gpt54_C2_r0.i", "usage": {"in": 113, "out": 5246}, "chars": 10970}
+{"model": "gpt54", "model_id": "gpt-5.4-2026-03-05", "task": "C3", "rep": 0, "seconds": 70.9, "file": "gpt54_C3_r0.i", "usage": {"in": 113, "out": 9330}, "chars": 23707, "from_trial": true}
+{"model": "gpt55", "model_id": "gpt-5.5-2026-04-23", "task": "C2", "rep": 0, "seconds": 52.8, "file": "gpt55_C2_r0.i", "usage": {"in": 113, "out": 4075}, "chars": 1162}
+{"model": "gpt55", "model_id": "gpt-5.5-2026-04-23", "task": "C3", "rep": 0, "seconds": 80.9, "file": "gpt55_C3_r0.i", "usage": {"in": 113, "out": 6230}, "chars": 1466, "from_trial": true}
+{"model": "opus55", "model_id": "claude-opus-5-5", "task": "C4", "rep": 0, "seconds": 33.2, "file": "opus55_C4_r0.i", "usage": {"in": 184, "out": 2854}, "chars": 2685}
+{"model": "gpt54", "model_id": "gpt-5.4-2026-03-05", "task": "C4", "rep": 0, "seconds": 31.2, "file": "gpt54_C4_r0.i", "usage": {"in": 113, "out": 2974}, "chars": 8184}
+{"model": "sonnet55", "model_id": "claude-sonnet-5-5", "task": "C4", "rep": 0, "seconds": 34.0, "file": "sonnet55_C4_r0.i", "usage": {"in": 184, "out": 3423}, "chars": 2538}
+{"model": "gpt55", "model_id": "gpt-5.5-2026-04-23", "task": "C4", "rep": 0, "seconds": 48.1, "file": "gpt55_C4_r0.i", "usage": {"in": 113, "out": 3645}, "chars": 1366}
+{"model": "opus55", "model_id": "claude-opus-5-5", "task": "C5", "rep": 0, "seconds": 40.6, "file": "opus55_C5_r0.i", "usage": {"in": 184, "out": 3463}, "chars": 2903}
+{"model": "opus55", "model_id": "claude-opus-5-5", "task": "C6", "rep": 0, "seconds": 33.2, "file": "opus55_C6_r0.i", "usage": {"in": 184, "out": 2622}, "chars": 3057, "from_trial": true}
+{"model": "sonnet55", "model_id": "claude-sonnet-5-5", "task": "C5", "rep": 0, "seconds": 40.2, "file": "sonnet55_C5_r0.i", "usage": {"in": 184, "out": 4034}, "chars": 2315}
+{"model": "sonnet55", "model_id": "claude-sonnet-5-5", "task": "C6", "rep": 0, "seconds": 40.0, "file": "sonnet55_C6_r0.i", "usage": {"in": 184, "out": 4249}, "chars": 3487, "from_trial": true}
+{"model": "opus55", "model_id": "claude-opus-5-5", "task": "C7", "rep": 0, "seconds": 41.2, "file": "opus55_C7_r0.i", "usage": {"in": 184, "out": 3244}, "chars": 2866}
+{"model": "sonnet55", "model_id": "claude-sonnet-5-5", "task": "C7", "rep": 0, "seconds": 37.8, "file": "sonnet55_C7_r0.i", "usage": {"in": 184, "out": 3508}, "chars": 2003}
+{"model": "gpt54", "model_id": "gpt-5.4-2026-03-05", "task": "C5", "rep": 0, "seconds": 92.4, "file": "gpt54_C5_r0.i", "usage": {"in": 113, "out": 10743}, "chars": 30064}
+{"model": "gpt54", "model_id": "gpt-5.4-2026-03-05", "task": "C6", "rep": 0, "seconds": 14.5, "file": "gpt54_C6_r0.i", "usage": {"in": 113, "out": 873}, "chars": 2246, "from_trial": true}
+{"model": "gpt54", "model_id": "gpt-5.4-2026-03-05", "task": "C7", "rep": 0, "seconds": 9.9, "file": "gpt54_C7_r0.i", "usage": {"in": 113, "out": 523}, "chars": 1311}
+{"model": "gpt55", "model_id": "gpt-5.5-2026-04-23", "task": "C5", "rep": 0, "seconds": 80.0, "file": "gpt55_C5_r0.i", "usage": {"in": 113, "out": 6272}, "chars": 1355}
+{"model": "gpt55", "model_id": "gpt-5.5-2026-04-23", "task": "C6", "rep": 0, "seconds": 77.4, "file": "gpt55_C6_r0.i", "usage": {"in": 113, "out": 6233}, "chars": 1413, "from_trial": true}
+{"model": "opus55", "model_id": "claude-opus-5-5", "task": "C8", "rep": 0, "seconds": 34.6, "file": "opus55_C8_r0.i", "usage": {"in": 184, "out": 3024}, "chars": 2637}
+{"model": "sonnet55", "model_id": "claude-sonnet-5-5", "task": "C8", "rep": 0, "seconds": 35.8, "file": "sonnet55_C8_r0.i", "usage": {"in": 184, "out": 3582}, "chars": 2343}
+{"model": "gpt54", "model_id": "gpt-5.4-2026-03-05", "task": "C8", "rep": 0, "seconds": 18.2, "file": "gpt54_C8_r0.i", "usage": {"in": 113, "out": 1648}, "chars": 3552}
+{"model": "gpt54", "model_id": "gpt-5.4-2026-03-05", "task": "C1", "rep": 1, "seconds": 16.6, "file": "gpt54_C1_r1.i", "usage": {"in": 113, "out": 1672}, "chars": 4297}
+{"model": "opus55", "model_id": "claude-opus-5-5", "task": "C1", "rep": 1, "seconds": 32.3, "file": "opus55_C1_r1.i", "usage": {"in": 184, "out": 2448}, "chars": 2545}
+{"model": "sonnet55", "model_id": "claude-sonnet-5-5", "task": "C1", "rep": 1, "seconds": 34.6, "file": "sonnet55_C1_r1.i", "usage": {"in": 184, "out": 3292}, "chars": 1896}
+{"model": "gpt54", "model_id": "gpt-5.4-2026-03-05", "task": "C2", "rep": 1, "seconds": 30.7, "file": "gpt54_C2_r1.i", "usage": {"in": 113, "out": 3380}, "chars": 8986}
+{"model": "opus55", "model_id": "claude-opus-5-5", "task": "C2", "rep": 1, "seconds": 34.3, "file": "opus55_C2_r1.i", "usage": {"in": 184, "out": 3054}, "chars": 3005}
+{"model": "gpt55", "model_id": "gpt-5.5-2026-04-23", "task": "C7", "rep": 0, "seconds": 77.8, "file": "gpt55_C7_r0.i", "usage": {"in": 113, "out": 5615}, "chars": 1164}
+{"model": "sonnet55", "model_id": "claude-sonnet-5-5", "task": "C2", "rep": 1, "seconds": 35.6, "file": "sonnet55_C2_r1.i", "usage": {"in": 184, "out": 3356}, "chars": 2450}
+{"model": "gpt54", "model_id": "gpt-5.4-2026-03-05", "task": "C3", "rep": 1, "seconds": 36.4, "file": "gpt54_C3_r1.i", "usage": {"in": 113, "out": 4485}, "chars": 12197}
+{"model": "opus55", "model_id": "claude-opus-5-5", "task": "C3", "rep": 1, "seconds": 35.8, "file": "opus55_C3_r1.i", "usage": {"in": 184, "out": 3033}, "chars": 2724}
+{"model": "sonnet55", "model_id": "claude-sonnet-5-5", "task": "C3", "rep": 1, "seconds": 37.0, "file": "sonnet55_C3_r1.i", "usage": {"in": 184, "out": 3531}, "chars": 2710}
+{"model": "gpt54", "model_id": "gpt-5.4-2026-03-05", "task": "C4", "rep": 1, "seconds": 45.5, "file": "gpt54_C4_r1.i", "usage": {"in": 113, "out": 6424}, "chars": 17590}
+{"model": "opus55", "model_id": "claude-opus-5-5", "task": "C4", "rep": 1, "seconds": 40.9, "file": "opus55_C4_r1.i", "usage": {"in": 184, "out": 3625}, "chars": 2726}
+{"model": "sonnet55", "model_id": "claude-sonnet-5-5", "task": "C4", "rep": 1, "seconds": 33.4, "file": "sonnet55_C4_r1.i", "usage": {"in": 184, "out": 3186}, "chars": 2542}
+{"model": "gpt55", "model_id": "gpt-5.5-2026-04-23", "task": "C8", "rep": 0, "seconds": 72.2, "file": "gpt55_C8_r0.i", "usage": {"in": 113, "out": 5688}, "chars": 1438}
+{"model": "opus55", "model_id": "claude-opus-5-5", "task": "C5", "rep": 1, "seconds": 36.2, "file": "opus55_C5_r1.i", "usage": {"in": 184, "out": 3038}, "chars": 2725}
+{"model": "sonnet55", "model_id": "claude-sonnet-5-5", "task": "C5", "rep": 1, "seconds": 35.8, "file": "sonnet55_C5_r1.i", "usage": {"in": 184, "out": 3491}, "chars": 2073}
+{"model": "gpt54", "model_id": "gpt-5.4-2026-03-05", "task": "C5", "rep": 1, "seconds": 66.6, "file": "gpt54_C5_r1.i", "usage": {"in": 113, "out": 9078}, "chars": 23630}
+{"model": "opus55", "model_id": "claude-opus-5-5", "task": "C6", "rep": 1, "seconds": 33.9, "file": "opus55_C6_r1.i", "usage": {"in": 184, "out": 2704}, "chars": 2829}
+{"model": "sonnet55", "model_id": "claude-sonnet-5-5", "task": "C6", "rep": 1, "seconds": 37.1, "file": "sonnet55_C6_r1.i", "usage": {"in": 184, "out": 3747}, "chars": 2274}
+{"model": "gpt55", "model_id": "gpt-5.5-2026-04-23", "task": "C1", "rep": 1, "seconds": 84.1, "file": "gpt55_C1_r1.i", "usage": {"in": 113, "out": 6816}, "chars": 1118}
+{"model": "opus55", "model_id": "claude-opus-5-5", "task": "C7", "rep": 1, "seconds": 38.0, "file": "opus55_C7_r1.i", "usage": {"in": 184, "out": 3446}, "chars": 2855}
+{"model": "sonnet55", "model_id": "claude-sonnet-5-5", "task": "C7", "rep": 1, "seconds": 42.3, "file": "sonnet55_C7_r1.i", "usage": {"in": 184, "out": 4496}, "chars": 2383}
+{"model": "opus55", "model_id": "claude-opus-5-5", "task": "C8", "rep": 1, "seconds": 37.3, "file": "opus55_C8_r1.i", "usage": {"in": 184, "out": 2839}, "chars": 2801}
+{"model": "sonnet55", "model_id": "claude-sonnet-5-5", "task": "C8", "rep": 1, "seconds": 34.1, "file": "sonnet55_C8_r1.i", "usage": {"in": 184, "out": 3061}, "chars": 1883}
+{"model": "gpt54", "model_id": "gpt-5.4-2026-03-05", "task": "C6", "rep": 1, "seconds": 107.2, "file": "gpt54_C6_r1.i", "usage": {"in": 113, "out": 16000}, "chars": 40204}
+{"model": "gpt55", "model_id": "gpt-5.5-2026-04-23", "task": "C2", "rep": 1, "seconds": 92.8, "file": "gpt55_C2_r1.i", "usage": {"in": 113, "out": 8759}, "chars": 9262}
+{"model": "opus55", "model_id": "claude-opus-5-5", "task": "C1", "rep": 2, "seconds": 37.1, "file": "opus55_C1_r2.i", "usage": {"in": 184, "out": 3135}, "chars": 2901}
+{"model": "sonnet55", "model_id": "claude-sonnet-5-5", "task": "C1", "rep": 2, "seconds": 33.4, "file": "sonnet55_C1_r2.i", "usage": {"in": 184, "out": 3166}, "chars": 2302}
+{"model": "opus55", "model_id": "claude-opus-5-5", "task": "C2", "rep": 2, "seconds": 32.8, "file": "opus55_C2_r2.i", "usage": {"in": 184, "out": 2726}, "chars": 2558}
+{"model": "gpt54", "model_id": "gpt-5.4-2026-03-05", "task": "C7", "rep": 1, "seconds": 56.1, "file": "gpt54_C7_r1.i", "usage": {"in": 113, "out": 7726}, "chars": 21175}
+{"model": "sonnet55", "model_id": "claude-sonnet-5-5", "task": "C2", "rep": 2, "seconds": 43.6, "file": "sonnet55_C2_r2.i", "usage": {"in": 184, "out": 4114}, "chars": 1937}
+{"model": "opus55", "model_id": "claude-opus-5-5", "task": "C3", "rep": 2, "seconds": 37.6, "file": "opus55_C3_r2.i", "usage": {"in": 184, "out": 3371}, "chars": 2460}
+{"model": "sonnet55", "model_id": "claude-sonnet-5-5", "task": "C3", "rep": 2, "seconds": 28.2, "file": "sonnet55_C3_r2.i", "usage": {"in": 184, "out": 2481}, "chars": 2050}
+{"model": "gpt55", "model_id": "gpt-5.5-2026-04-23", "task": "C3", "rep": 1, "seconds": 84.7, "file": "gpt55_C3_r1.i", "usage": {"in": 113, "out": 6445}, "chars": 1329}
+{"model": "opus55", "model_id": "claude-opus-5-5", "task": "C4", "rep": 2, "seconds": 34.5, "file": "opus55_C4_r2.i", "usage": {"in": 184, "out": 3011}, "chars": 2795}
+{"model": "sonnet55", "model_id": "claude-sonnet-5-5", "task": "C4", "rep": 2, "seconds": 38.9, "file": "sonnet55_C4_r2.i", "usage": {"in": 184, "out": 3855}, "chars": 2268}
+{"model": "opus55", "model_id": "claude-opus-5-5", "task": "C5", "rep": 2, "seconds": 34.0, "file": "opus55_C5_r2.i", "usage": {"in": 184, "out": 2920}, "chars": 2896}
+{"model": "sonnet55", "model_id": "claude-sonnet-5-5", "task": "C5", "rep": 2, "seconds": 31.4, "file": "sonnet55_C5_r2.i", "usage": {"in": 184, "out": 2989}, "chars": 2641}
+{"model": "gpt54", "model_id": "gpt-5.4-2026-03-05", "task": "C8", "rep": 1, "seconds": 108.5, "file": "gpt54_C8_r1.i", "usage": {"in": 113, "out": 16000}, "chars": 45851}
+{"model": "opus55", "model_id": "claude-opus-5-5", "task": "C6", "rep": 2, "seconds": 36.2, "file": "opus55_C6_r2.i", "usage": {"in": 184, "out": 3003}, "chars": 2668}
+{"model": "sonnet55", "model_id": "claude-sonnet-5-5", "task": "C6", "rep": 2, "seconds": 30.1, "file": "sonnet55_C6_r2.i", "usage": {"in": 184, "out": 2991}, "chars": 2413}
+{"model": "gpt55", "model_id": "gpt-5.5-2026-04-23", "task": "C4", "rep": 1, "seconds": 92.3, "file": "gpt55_C4_r1.i", "usage": {"in": 113, "out": 7007}, "chars": 1655}
+{"model": "gpt54", "model_id": "gpt-5.4-2026-03-05", "task": "C1", "rep": 2, "seconds": 28.6, "file": "gpt54_C1_r2.i", "usage": {"in": 113, "out": 2906}, "chars": 7412}
+{"model": "sonnet55", "model_id": "claude-sonnet-5-5", "task": "C7", "rep": 2, "seconds": 39.3, "file": "sonnet55_C7_r2.i", "usage": {"in": 184, "out": 3720}, "chars": 2448}
+{"model": "opus55", "model_id": "claude-opus-5-5", "task": "C7", "rep": 2, "seconds": 40.6, "file": "opus55_C7_r2.i", "usage": {"in": 184, "out": 3575}, "chars": 2671}
+{"model": "gpt54", "model_id": "gpt-5.4-2026-03-05", "task": "C2", "rep": 2, "seconds": 34.8, "file": "gpt54_C2_r2.i", "usage": {"in": 113, "out": 3737}, "chars": 9898}
+{"model": "gpt55", "model_id": "gpt-5.5-2026-04-23", "task": "C5", "rep": 1, "seconds": 61.1, "file": "gpt55_C5_r1.i", "usage": {"in": 113, "out": 4161}, "chars": 1474}
+{"model": "sonnet55", "model_id": "claude-sonnet-5-5", "task": "C8", "rep": 2, "seconds": 34.2, "file": "sonnet55_C8_r2.i", "usage": {"in": 184, "out": 3275}, "chars": 2135}
+{"model": "gpt54", "model_id": "gpt-5.4-2026-03-05", "task": "C3", "rep": 2, "seconds": 37.6, "file": "gpt54_C3_r2.i", "usage": {"in": 113, "out": 4484}, "chars": 12129}
+{"model": "opus55", "model_id": "claude-opus-5-5", "task": "C8", "rep": 2, "seconds": 44.3, "file": "opus55_C8_r2.i", "usage": {"in": 184, "out": 3511}, "chars": 2880}
+{"model": "gpt54", "model_id": "gpt-5.4-2026-03-05", "task": "C4", "rep": 2, "seconds": 18.6, "file": "gpt54_C4_r2.i", "usage": {"in": 113, "out": 1258}, "chars": 2846}
+{"model": "gpt54", "model_id": "gpt-5.4-2026-03-05", "task": "C5", "rep": 2, "seconds": 9.4, "file": "gpt54_C5_r2.i", "usage": {"in": 113, "out": 500}, "chars": 1310}
+{"model": "gpt54", "model_id": "gpt-5.4-2026-03-05", "task": "C6", "rep": 2, "seconds": 46.5, "file": "gpt54_C6_r2.i", "usage": {"in": 113, "out": 5872}, "chars": 16820}
+{"model": "gpt55", "model_id": "gpt-5.5-2026-04-23", "task": "C6", "rep": 1, "seconds": 97.0, "file": "gpt55_C6_r1.i", "usage": {"in": 113, "out": 7136}, "chars": 1161}
+{"model": "gpt54", "model_id": "gpt-5.4-2026-03-05", "task": "C7", "rep": 2, "seconds": 30.7, "file": "gpt54_C7_r2.i", "usage": {"in": 113, "out": 3412}, "chars": 9046}
+{"model": "gpt54", "model_id": "gpt-5.4-2026-03-05", "task": "C8", "rep": 2, "seconds": 10.9, "file": "gpt54_C8_r2.i", "usage": {"in": 113, "out": 564}, "chars": 1393}
+{"model": "gpt55", "model_id": "gpt-5.5-2026-04-23", "task": "C7", "rep": 1, "seconds": 83.7, "file": "gpt55_C7_r1.i", "usage": {"in": 113, "out": 5701}, "chars": 1365}
+{"model": "gpt55", "model_id": "gpt-5.5-2026-04-23", "task": "C8", "rep": 1, "seconds": 91.4, "file": "gpt55_C8_r1.i", "usage": {"in": 113, "out": 6717}, "chars": 1331}
+{"model": "gpt55", "model_id": "gpt-5.5-2026-04-23", "task": "C1", "rep": 2, "seconds": 79.9, "file": "gpt55_C1_r2.i", "usage": {"in": 113, "out": 5728}, "chars": 1435}
+{"model": "gpt55", "model_id": "gpt-5.5-2026-04-23", "task": "C2", "rep": 2, "seconds": 71.6, "file": "gpt55_C2_r2.i", "usage": {"in": 113, "out": 5223}, "chars": 1475}
+{"model": "gpt55", "model_id": "gpt-5.5-2026-04-23", "task": "C3", "rep": 2, "seconds": 56.8, "file": "gpt55_C3_r2.i", "usage": {"in": 113, "out": 4125}, "chars": 1357}
+{"model": "gpt55", "model_id": "gpt-5.5-2026-04-23", "task": "C4", "rep": 2, "seconds": 80.7, "file": "gpt55_C4_r2.i", "usage": {"in": 113, "out": 5667}, "chars": 1239}
+{"model": "gpt55", "model_id": "gpt-5.5-2026-04-23", "task": "C5", "rep": 2, "seconds": 67.9, "file": "gpt55_C5_r2.i", "usage": {"in": 113, "out": 4664}, "chars": 1374}
+{"model": "gpt55", "model_id": "gpt-5.5-2026-04-23", "task": "C6", "rep": 2, "seconds": 94.5, "file": "gpt55_C6_r2.i", "usage": {"in": 113, "out": 6722}, "chars": 1334}
+{"model": "gpt55", "model_id": "gpt-5.5-2026-04-23", "task": "C7", "rep": 2, "seconds": 76.5, "file": "gpt55_C7_r2.i", "usage": {"in": 113, "out": 5691}, "chars": 1329}
+{"model": "gpt55", "model_id": "gpt-5.5-2026-04-23", "task": "C8", "rep": 2, "seconds": 71.7, "file": "gpt55_C8_r2.i", "usage": {"in": 113, "out": 5220}, "chars": 1507}
