@@ -34,7 +34,10 @@ class LLMClient:
     def _anthropic(self):
         if self._client is None:
             import anthropic
-            self._client = anthropic.Anthropic(api_key=self.api_key)
+            kw = {"api_key": self.api_key}
+            if self.base_url:            # custom endpoint (v1.0 ignored it here)
+                kw["base_url"] = self.base_url
+            self._client = anthropic.Anthropic(**kw)
         return self._client
 
     def _openai(self):

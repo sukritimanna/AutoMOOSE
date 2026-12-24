@@ -37,18 +37,28 @@ Then open ``http://localhost:5174`` in your browser.
 Run Your First Simulation
 --------------------------
 
-In the AutoMOOSE UI, type a natural-language prompt such as:
+In the AutoMOOSE UI, choose **Grain growth**, set ``T = 600`` and
+``num_grains = 50`` in the parameter form, and press **Run**. From an MCP
+client (Claude Code, Claude Desktop) the same run is
 
-   *"Run a grain growth simulation at 600 K for 100 seconds with a 50×50 mesh."*
+.. code-block:: text
+
+   run_simulation(physics="grain_growth", params={"T": 600, "num_grains": 50})
+
+The chat box answers questions about runs; it launches runs only for the
+sweep syntax, e.g. ``sweep T 500 600 700``.
 
 AutoMOOSE will:
 
-1. Parse your intent (f₁ Architect)
-2. Generate the MOOSE input file (f₂ Input Writer)
+1. Record a one-sentence plausibility note on the parameters (f₁ Architect, language model, non-gating)
+2. Generate the MOOSE input from the plugin template and check it with ``--check-input`` (f₂ Input Writer)
 3. Execute the simulation on the configured backend (f₃ Runner)
-4. Recover from any convergence failures (f₄ Reviewer)
-5. Extract kinetics and produce plots (f₅ Visualization)
-6. Verify the result against physics invariants (f₆ Skeptic)
+4. Attach a one-sentence note on the run metrics (f₄ Reviewer, language model, non-gating)
+5. Verify the result against physics invariants (f₆ Skeptic, deterministic)
+6. Extract kinetics and plots, with a short narrated interpretation (f₅ Visualization)
+
+Convergence failures are handled by the recovery module (bounded time-step,
+mesh or integration-window corrections, re-checked by the Skeptic).
 
 Results are saved under ``runs/<timestamp>_<physics>/``, and the Skeptic
 reports a credibility verdict for the run.

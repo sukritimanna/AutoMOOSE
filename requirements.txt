@@ -1,4 +1,11 @@
-fastapi
-uvicorn
-anthropic
-pydantic
+# Direct runtime dependencies of AutoMOOSE (lower bounds = versions used in the paper).
+# Exact pins for the environment used to produce the published results are in
+# requirements-lock.txt (generated with `pip freeze` from that environment).
+anthropic>=0.40
+openai>=1.0          # OpenAI / OpenAI-compatible (vLLM) backends, e.g. Qwen2.5-32B
+fastapi>=0.115
+starlette
+uvicorn[standard]>=0.32
+pydantic>=2
+httpx
+mcp>=1.0,<2       # mcp 2.x removed Server.list_tools(), which mcp_server.py uses

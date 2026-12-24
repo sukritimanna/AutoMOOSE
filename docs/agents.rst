@@ -8,7 +8,7 @@ multi-agent pipeline,
 
    \mathcal{S} = f_5 \circ f_6 \circ f_4 \circ f_3 \circ f_2 \circ f_1(\mathcal{U}),
 
-where :math:`\mathcal{U}` is the natural-language user intent and each agent
+where :math:`\mathcal{U}` is the (structured) simulation request and each agent
 :math:`f_i` enriches a shared simulation plan. The pipeline partitions into
 three functional layers — **cognitive**, **execution**, and **epistemic** —
 reframing the workflow from software stages into epistemic roles: *generate*,
@@ -18,13 +18,24 @@ Cognitive layer
 ---------------
 
 **Architect** (:math:`f_1`)
-   Parses the natural-language prompt into a fully resolved, structured
-   simulation plan (physics formulation, dimensionality, boundary conditions,
-   sweep intent, solver strategy). Emits strict JSON for the Input Writer.
+   Turns a natural-language request into a validated simulation plan
+   (``automoose/agents/architect.py``, v1.1). The language model proposes a
+   JSON plan; deterministic code validates it against the plugin's typed
+   parameter schema (``PARAM_SPEC``): unknown or locked parameters (solver
+   numerics, time stepping, adaptivity, outputs) are rejected, values marked
+   as the user's must appear in the request, material parameters are taken
+   only from the user, and the pre-run plausibility gate must pass. The
+   result is a **plan** (with per-parameter provenance: user, inferred or
+   default), a **clarify** request with questions, or **unsupported** when no
+   ready plugin covers the physics. One repair round is allowed. Structured
+   calls (parameter form, ``run_simulation``) skip planning but still pass the
+   gate. Available as ``POST /plan``, the MCP tool ``plan_simulation`` and
+   ``python -m automoose.agents.orchestrator --prompt "..."``.
 
 **Input Writer** (:math:`f_2`)
-   Renders a complete, syntax-validated MOOSE ``.i`` input file from the plan
-   via the plugin registry, coordinating block generation in dependency order
+   Deterministic code (no language model): renders a complete MOOSE ``.i``
+   input file from the plugin template, checked by MOOSE's own
+   ``--check-input`` parse, coordinating block generation in dependency order
    and enforcing constraints such as interface resolution.
 
 Execution layer
@@ -36,8 +47,9 @@ Execution layer
    self-contained run directory, and records a full provenance manifest.
 
 **Reviewer** (:math:`f_4`)
-   Screens the completed run — an *operational* check: did it reach a terminal
-   state and do the metrics look physically valid? Correction is handled by the closed-loop recovery module acting
+   Attaches a one-sentence language-model reading of the run metrics, opening
+   with ``VERDICT: VALID`` or ``VERDICT: INVALID``. It is recorded but does not
+   gate anything; completion is read from the run status and solver log. Correction is handled by the closed-loop recovery module acting
    on the Skeptic's verdict.
 
 Epistemic layer
@@ -45,7 +57,8 @@ Epistemic layer
 
 **Visualization** (:math:`f_5`)
    Extracts quantitative observables (e.g. coarsening kinetics, Arrhenius fits)
-   from the completed run and produces a natural-language interpretation.
+   from the completed run (deterministic fits) and asks the language model for a
+   short interpretation that does not alter the metrics.
 
 **Skeptic** (:math:`f_6`)
    Adversarially tests each completed, successful run against physics-grounded

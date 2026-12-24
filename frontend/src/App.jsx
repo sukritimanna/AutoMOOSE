@@ -624,7 +624,7 @@ function ResultsPanel({run,allRuns}){
           {d2Chart.length>0&&(
             <ChartCard title={`📐 Parabolic Fit — d² ~ t  (R² = ${m.parabolic_R2??'–'})`} color={C.yellow}>
               <div style={{fontSize:10,color:C.muted,marginBottom:8}}>
-                Using 1/N² as proxy for d² (N = grain count). Good fit → R² &gt; 0.99.
+                In 2D, d² ∝ 1/N (N = grain count), so 1/N grows linearly in time. Good fit → R² &gt; 0.90.
               </div>
               <ResponsiveContainer width="100%" height={180}>
                 <LineChart data={d2Chart} margin={{top:5,right:20,bottom:5,left:0}}>
@@ -632,7 +632,7 @@ function ResultsPanel({run,allRuns}){
                   <XAxis dataKey="t" stroke={C.muted} tick={{fontSize:10}}/>
                   <YAxis stroke={C.muted} tick={{fontSize:10}} tickFormatter={v=>v?.toExponential(1)}/>
                   <Tooltip contentStyle={ttStyle}/>
-                  <Line type="monotone" dataKey="d2" stroke={C.yellow} dot={false} strokeWidth={2} name="1/N²"/>
+                  <Line type="monotone" dataKey="d2" stroke={C.yellow} dot={false} strokeWidth={2} name="1/N"/>
                 </LineChart>
               </ResponsiveContainer>
             </ChartCard>

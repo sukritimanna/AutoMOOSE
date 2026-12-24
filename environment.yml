@@ -1,0 +1,11 @@
+# Conda environment for AutoMOOSE (Python side only).
+# MOOSE itself is built separately; record its commit with `git -C $MOOSE_DIR rev-parse HEAD`.
+# Every run also writes the MOOSE/libMesh/PETSc commits it used into metadata.json -> software.
+name: automoose
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - -r requirements-lock.txt

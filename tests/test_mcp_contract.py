@@ -1,7 +1,7 @@
 """MCP tool-contract test.
 
-Verifies that the MCP server declares exactly the ten tools documented in the
-article, each with a name, description, and input schema. Importing the MCP
+Verifies that the MCP server declares exactly the eleven tools documented in the
+articles (ten from v1.0 plus plan_simulation in v1.1), each with a name, description, and input schema. Importing the MCP
 server pulls in the ``mcp`` and ``httpx`` packages but does not start a server
 or contact any backend, so the check stays offline. If those optional
 packages are not installed the test skips rather than failing.
@@ -24,10 +24,11 @@ EXPECTED_TOOLS = {
     "list_runs",
     "get_log_tail",
     "stop_run",
+    "plan_simulation",
 }
 
 
-def test_exactly_ten_documented_tools():
+def test_exactly_eleven_documented_tools():
     names = {tool.name for tool in mcp_server.TOOLS}
     assert names == EXPECTED_TOOLS
     assert len(mcp_server.TOOLS) == len(EXPECTED_TOOLS)

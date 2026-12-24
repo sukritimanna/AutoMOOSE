@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  From a natural-language prompt to an executed, screened, and physics-checked simulation —
+  From a structured simulation request (parameter form, REST or MCP) to an executed, screened, and physics-checked simulation —
   <br/>with detection deliberately separated from correction.
 </p>
 

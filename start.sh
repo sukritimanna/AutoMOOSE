@@ -12,8 +12,11 @@ fi
 MOOSE_OK=false
 [ -f "$MOOSE_EXEC" ] && MOOSE_OK=true
 $MOOSE_OK && echo "✓ MOOSE found: $MOOSE_EXEC" || echo "⚠  MOOSE not found — input-only mode"
-[ -z "$ANTHROPIC_API_KEY" ] || [ "$ANTHROPIC_API_KEY" = "sk-ant-..." ] \
-    && echo "⚠  ANTHROPIC_API_KEY not set" || echo "✓ ANTHROPIC_API_KEY set"
+if [ -n "$LLM_API_KEY$ANTHROPIC_API_KEY$LLM_BASE_URL" ] && [ "$ANTHROPIC_API_KEY" != "sk-ant-..." ]; then
+    echo "✓ LLM backend: ${LLM_PROVIDER:-anthropic} ${LLM_MODEL:-} ${LLM_BASE_URL:-}"
+else
+    echo "⚠  No LLM backend configured — narration and chat disabled"
+fi
 
 echo ""
 echo "Backend  → http://localhost:8000"
@@ -24,7 +27,6 @@ echo ""
 conda activate moose 2>/dev/null || true
 uvicorn automoose.server:app --port 8000 &
 BACKEND_PID=$!
-cd ..
 sleep 2
 cd frontend && npm run dev &
 FRONTEND_PID=$!

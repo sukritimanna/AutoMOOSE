@@ -25,6 +25,10 @@ def _load_plugin(plugin_dir: Path) -> dict | None:
     plugin = mod.PLUGIN.copy()
     plugin["_module"] = mod
     plugin["id"]      = plugin_dir.name
+    # v1.1: parameter schema, materials and objectives for the Architect/gate
+    plugin["param_spec"] = getattr(mod, "PARAM_SPEC", {})
+    plugin["materials"]  = getattr(mod, "MATERIALS", [])
+    plugin["objectives"] = getattr(mod, "OBJECTIVES", [])
     return plugin
 
 
@@ -79,3 +83,24 @@ def get_executable_key(plugin_id: str) -> str:
     if not p:
         return "MOOSE_EXEC"
     return p.get("executable_key", "MOOSE_EXEC")
+
+
+def gate(plugin_id: str, params: dict) -> dict:
+    """Pre-run plausibility gate (v1.1): bounds from the plugin's PARAM_SPEC plus
+    the plugin's physical checks. Returns {"errors": [...], "warnings": [...]}."""
+    from automoose.schema import gate as _gate, apply_preset
+    p = get(plugin_id)
+    if not p:
+        return {"errors": [f"Unknown plugin: {plugin_id}"], "warnings": []}
+    full, errs = apply_preset(p, params)
+    out = _gate(p, full)
+    out["errors"] = errs + out["errors"]
+    return out
+
+
+def resolve_params(plugin_id: str, params: dict) -> dict:
+    """Request parameters with any 'preset' expanded (explicit values win)."""
+    from automoose.schema import apply_preset
+    p = get(plugin_id) or {}
+    full, _ = apply_preset(p, params)
+    return full

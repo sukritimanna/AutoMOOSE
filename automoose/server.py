@@ -6,7 +6,6 @@ import os, re, json, time, asyncio, threading, subprocess, socket
 from pathlib import Path
 from datetime import datetime
 from typing import Optional, List
-import anthropic
 from fastapi import FastAPI, HTTPException, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
@@ -15,6 +14,10 @@ import sys
 sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, str(Path(__file__).parent.parent))
 import plugin_registry as registry
+try:
+    from automoose.provenance import software_provenance
+except ImportError:  # run as script from inside automoose/
+    from provenance import software_provenance
 from automoose.llm import get_client
 
 app = FastAPI(title="AutoMOOSE", version="2.0.0")
@@ -22,6 +25,14 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"],
                    allow_methods=["*"], allow_headers=["*"])
 
 ANTHROPIC_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
+
+
+def _llm_ready() -> bool:
+    """True if any configured LLM backend can be called (Anthropic key, an
+    OpenAI-compatible key, or a self-hosted endpoint such as vLLM). v1.0 gated
+    narration and /chat on ANTHROPIC_API_KEY only; fixed in v1.0.1."""
+    return bool(os.environ.get("LLM_API_KEY") or ANTHROPIC_KEY
+                or os.environ.get("LLM_BASE_URL"))
 RUNS_DIR      = Path(os.environ.get("RUNS_DIR", "./runs"))
 RUNS_DIR.mkdir(exist_ok=True)
 
@@ -36,6 +47,10 @@ class RunRequest(BaseModel):
     physics: str
     params:  dict = {}
     mpi:     int  = 1
+    plan:    Optional[dict] = None   # v1.1: Architect plan (provenance) to record with the run
+
+class PlanRequest(BaseModel):
+    prompt: str
 
 class ChatRequest(BaseModel):
     message: str
@@ -92,9 +107,10 @@ def _parse_metrics(run_id: str):
     _save(run_id)
 
 def _generate_narrative(run_id: str):
-    """Call Claude API to generate a scientific interpretation of the run."""
-    if not ANTHROPIC_KEY:
-        print(f"[{run_id}] Skipping narrative: ANTHROPIC_API_KEY not set")
+    """Ask the configured LLM backend (provider-agnostic) for a short
+    interpretation of the computed metrics. The narrative never alters them."""
+    if not _llm_ready():
+        print(f"[{run_id}] Skipping narrative: no LLM backend configured")
         return
     r       = _runs[run_id]
     metrics = {k: v for k, v in r.get("metrics", {}).items()
@@ -104,22 +120,17 @@ def _generate_narrative(run_id: str):
         print(f"[{run_id}] Skipping narrative: no metrics available")
         return
 
-    system_prompt = """You are an expert in MOOSE phase-field simulation
-and grain growth kinetics. Given simulation metrics, provide a concise
-scientific interpretation (3-5 sentences) grounded in Burke-Turnbull
-theory. Always comment on: (1) whether parabolic kinetics were recovered,
-(2) the physical meaning of the rate constant trend with temperature,
-(3) any anomalous behaviour at low temperature. Be quantitative."""
-
-    user_msg = f"""Interpret these grain growth simulation results:
-Temperature: {params.get('T', '?')} K
-Initial grains: {metrics.get('grains_initial', '?')}
-Final grains: {metrics.get('grains_final', '?')}
-Grain reduction: {metrics.get('grain_reduction_pct', '?')}%
-Parabolic fit R2: {metrics.get('parabolic_R2', 'N/A')}
-Parabolic rate constant k_tilde: {metrics.get('parabolic_k', 'N/A')}
-Total timesteps: {metrics.get('total_timesteps', '?')}
-Final time: {metrics.get('final_time', '?')} ns"""
+    # The interpretation prompt and the metrics it reports come from the
+    # physics plugin (v1.0 hard-coded the grain-growth prompt here).
+    plugin = registry.get(r["physics"]) or {}
+    system_prompt = plugin.get("interpretation_prompt") or (
+        "You are an expert in MOOSE phase-field simulation. Given simulation "
+        "metrics, provide a concise, quantitative scientific interpretation "
+        "(3-5 sentences). Do not invent values that are not in the metrics.")
+    fields = plugin.get("interpretation_fields") or sorted(metrics)
+    lines = [f"{label}: {metrics.get(key, params.get(key, 'N/A'))}"
+             for key, label in ((f, f) if isinstance(f, str) else f for f in fields)]
+    user_msg = "Interpret these simulation results:\n" + "\n".join(lines)
 
     try:
         narrative = get_client().complete(
@@ -171,6 +182,8 @@ def _run_thread(run_id: str, physics: str, params: dict, mpi: int):
     make_meta_fn = getattr(plugin.get("_module"), "make_metadata", None)
     if make_meta_fn:
         _runs[run_id]["metadata"] = make_meta_fn(params, run_id, exec_path)
+    # Software provenance (MOOSE/libMesh/PETSc commits, package versions): R5.2/R7.7
+    _runs[run_id].setdefault("metadata", {})["software"] = software_provenance(exec_path)
 
     try:
         content = registry.generate_input(physics, params)
@@ -244,8 +257,12 @@ def _launch_sweep(physics: str, sweep_param: str, values: list,
     plugin  = registry.get(physics)
     defaults = plugin.get("params", {}) if plugin else {}
     for v in values:
+        g = registry.gate(physics, {**base_params, sweep_param: v})
+        if g["errors"]:
+            results.append({"run_id": None, sweep_param: v, "rejected": g["errors"]})
+            continue
         run_id = make_run_id()
-        params = {**defaults, **base_params, sweep_param: v,
+        params = {**defaults, **registry.resolve_params(physics, base_params), sweep_param: v,
                   "run_name": f"{physics}_{sweep_param}{v}"}
         mpi    = int(base_params.get("mpi", 1))
         _runs[run_id] = {"run_id": run_id, "status": "pending",
@@ -269,7 +286,7 @@ async def health():
         path = os.environ.get(key, "")
         execs[pid] = {"key": key, "path": path,
                       "found": bool(path) and Path(path).exists()}
-    return {"status": "ok", "api_key_set": bool(ANTHROPIC_KEY),
+    return {"status": "ok", "api_key_set": _llm_ready(),
             "hostname": socket.gethostname(),
             "runs_dir": str(RUNS_DIR.resolve()), "executables": execs,
             "active_runs": [k for k, v in _runs.items()
@@ -296,9 +313,53 @@ async def generate_only(req: RunRequest):
     if not plugin: raise HTTPException(400, f"Unknown physics: {req.physics}")
     if plugin["status"] == "stub":
         raise HTTPException(400, f"Plugin '{req.physics}' not implemented.")
-    params  = {**plugin.get("params", {}), **req.params}
+    gate    = registry.gate(req.physics, req.params)       # reported, not blocking here
+    params  = {**plugin.get("params", {}), **registry.resolve_params(req.physics, req.params)}
     content = registry.generate_input(req.physics, params)
-    return {"input_file": content, "line_count": len(content.splitlines())}
+    return {"input_file": content, "line_count": len(content.splitlines()), "gate": gate}
+
+@app.post("/check_input")
+async def check_input(req: RunRequest):
+    """Generate the input and have MOOSE parse it (``--check-input``) without
+    running it. This is benchmark gate G1. v1.0 scored G1 as a non-empty file."""
+    import tempfile
+    plugin = registry.get(req.physics)
+    if not plugin: raise HTTPException(400, f"Unknown physics: {req.physics}")
+    if plugin["status"] == "stub":
+        raise HTTPException(400, f"Plugin '{req.physics}' not implemented.")
+    gate = registry.gate(req.physics, req.params)
+    if gate["errors"]:
+        return {"line_count": 0, "checked": False, "check_ok": False, "gate": gate,
+                "message": "rejected by the pre-run plausibility gate: " + "; ".join(gate["errors"])}
+    params  = {**plugin.get("params", {}), **registry.resolve_params(req.physics, req.params)}
+    content = registry.generate_input(req.physics, params)
+    out = {"line_count": len(content.splitlines()), "checked": False,
+           "check_ok": None, "message": "", "gate": gate}
+    exec_path = _get_exec(req.physics)
+    if not exec_path or not Path(exec_path).exists():
+        out["message"] = "MOOSE executable not found; input not parsed."
+        return out
+    with tempfile.TemporaryDirectory() as td:
+        ip = Path(td) / "check.i"; ip.write_text(content)
+        try:
+            p = subprocess.run([exec_path, "-i", ip.name, "--check-input"],
+                               cwd=td, capture_output=True, text=True, timeout=300)
+            out.update(checked=True, check_ok=(p.returncode == 0),
+                       message=(p.stdout + p.stderr)[-2000:])
+        except subprocess.TimeoutExpired:
+            out.update(checked=True, check_ok=False, message="--check-input timed out")
+    return out
+
+@app.post("/plan")
+async def plan_request(req: PlanRequest):
+    """v1.1 Architect: natural-language request -> plan / clarify / unsupported.
+    Planning only; nothing is run. Pass the returned params (and the plan) to /run."""
+    if not _llm_ready(): raise HTTPException(400, "No LLM backend configured (see config.env)")
+    try:
+        from automoose.agents import architect
+    except ImportError:
+        from agents import architect
+    return architect.plan(req.prompt)
 
 @app.post("/run")
 async def start_run(req: RunRequest, background_tasks: BackgroundTasks):
@@ -306,10 +367,17 @@ async def start_run(req: RunRequest, background_tasks: BackgroundTasks):
     if not plugin: raise HTTPException(400, f"Unknown physics: {req.physics}")
     if plugin["status"] == "stub":
         raise HTTPException(400, f"Plugin '{req.physics}' not implemented.")
+    gate = registry.gate(req.physics, req.params)
+    if gate["errors"]:
+        raise HTTPException(422, {"message": "rejected by the pre-run plausibility gate",
+                                  "gate": gate})
     run_id = make_run_id()
-    params = {**plugin.get("params", {}), **req.params}
+    params = {**plugin.get("params", {}), **registry.resolve_params(req.physics, req.params)}
     _runs[run_id] = {"run_id": run_id, "status": "pending",
-                     "physics": req.physics, "params": params, "metrics": {}}
+                     "physics": req.physics, "params": params, "metrics": {},
+                     "gate": gate}
+    if req.plan:
+        _runs[run_id]["plan"] = req.plan
     _save(run_id)
     background_tasks.add_task(_run_thread, run_id, req.physics, params,
                                int(req.mpi or params.get("mpi", 1)))
@@ -372,7 +440,7 @@ async def stop_run(run_id: str):
 
 @app.post("/chat")
 async def chat(req: ChatRequest):
-    if not ANTHROPIC_KEY: raise HTTPException(400, "ANTHROPIC_API_KEY not set")
+    if not _llm_ready(): raise HTTPException(400, "No LLM backend configured (see config.env)")
     plugin = registry.get(req.physics)
 
     # sweep detection
@@ -388,7 +456,9 @@ async def chat(req: ChatRequest):
                     base = plugin.get("params", {})
                     runs = _launch_sweep(req.physics, param, values, base)
                     summary = "\n".join(
-                        [f"  • `{r['run_name']}` → `{r['run_id']}`" for r in runs])
+                        [f"  • `{r['run_name']}` → `{r['run_id']}`" if r.get("run_id")
+                         else f"  • {param}={r[param]} rejected: {'; '.join(r['rejected'])}"
+                         for r in runs])
                     async def sweep_gen():
                         msg = (f"Launching **{len(runs)} runs** sweeping `{param}`:\n\n"
                                f"{summary}\n\nWatch progress in the sidebar.")
@@ -396,7 +466,8 @@ async def chat(req: ChatRequest):
                             yield f"data: {json.dumps({'text': word + ' '})}\n\n"
                             await asyncio.sleep(0.01)
                         for r in runs:
-                            yield f"data: {json.dumps({'run_triggered': True, 'run_id': r['run_id']})}\n\n"
+                            if r.get("run_id"):
+                                yield f"data: {json.dumps({'run_triggered': True, 'run_id': r['run_id']})}\n\n"
                         yield f"data: {json.dumps({'done': True})}\n\n"
                     return StreamingResponse(sweep_gen(), media_type="text/event-stream")
 

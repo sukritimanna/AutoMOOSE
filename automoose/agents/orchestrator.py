@@ -7,12 +7,16 @@ config.env names (Claude, Qwen, Llama, ...) with no code change — which is wha
 makes the model-agnosticism capability table real: each backend drives an actual
 generate -> run -> parse cycle, not just a chat prompt.
 
-Pipeline:
-  f1 Architect      prompt + params -> validated structured params      [LLM]
-  f2 InputWriter    POST /generate  -> MOOSE input file                 [HTTP]
-  f3 Runner         POST /run, poll GET /runs/{id} until terminal       [HTTP]
-  f4 Reviewer       GET /runs/{id}/csv -> LLM judges physical validity  [LLM]
-  f5 Report         assemble run record + per-backend capability row
+Pipeline (v1.1):
+  f1 Architect      natural-language request -> validated plan / clarify / unsupported
+                    (architect.py; LLM proposes, code validates)        [LLM + code]
+                    structured calls skip planning; v1.0 note optional  [LLM, non-gating]
+  gate              schema bounds + plugin physics checks, every path   [code, blocking]
+  f2 InputWriter    POST /check_input -> plugin template + MOOSE --check-input [code]
+  f3 Runner         POST /run, poll GET /runs/{id} until terminal       [code]
+  f4 Reviewer       run metrics -> one-sentence note + VERDICT token     [LLM, recorded, non-gating]
+  f6 Skeptic        physics invariants on the run's output files        [code, binding]
+  f5 Report         run record + per-backend capability row (narration is server-side)
 
 Usage:
     python -m automoose.agents.orchestrator --physics grain_growth \
@@ -46,8 +50,9 @@ def _http(method: str, path: str, body: dict | None = None) -> dict:
 
 # ── f1 Architect ────────────────────────────────────────────────────────────
 def f1_architect(physics: str, params: dict) -> dict:
-    """Validate/structure params. LLM confirms physical sanity; params are
-    authoritative for the demonstration (deterministic case)."""
+    """v1.0/v1.0.1: params pass through unchanged; the LLM adds a one-sentence
+    plausibility note that is recorded but does not gate the run. The v1.1
+    Architect (natural language -> validated plan) replaces this."""
     llm = get_client()
     sys_p = ("You are a phase-field simulation architect. Given physics and "
              "parameters, reply with one short sentence confirming they are "
@@ -62,14 +67,29 @@ def f1_architect(physics: str, params: dict) -> dict:
 
 # ── f2 InputWriter ──────────────────────────────────────────────────────────
 def f2_input(physics: str, params: dict) -> dict:
-    out = _http("POST", "/generate", {"physics": physics, "params": params})
-    return {"line_count": out.get("line_count", 0),
-            "input_ok": out.get("line_count", 0) > 0}
+    """Generate the input and parse it with MOOSE (--check-input) = gate G1.
+    If no MOOSE executable is available the input is not parsed; G1 then falls
+    back to 'non-empty file' and g1_method records that (v1.0 behaviour)."""
+    out = _http("POST", "/check_input", {"physics": physics, "params": params})
+    n = out.get("line_count", 0)
+    gate = out.get("gate") or {"errors": [], "warnings": []}
+    if gate.get("errors"):
+        return {"line_count": 0, "input_ok": False, "g1_method": "gate",
+                "gate": gate, "check_message": out.get("message", "")[-500:]}
+    if out.get("checked"):
+        ok, method = bool(out.get("check_ok")), "check-input"
+    else:
+        ok, method = n > 0, "nonempty"
+    return {"line_count": n, "input_ok": ok, "g1_method": method, "gate": gate,
+            "check_message": out.get("message", "")[-500:]}
 
 
 # ── f3 Runner ───────────────────────────────────────────────────────────────
-def f3_run(physics: str, params: dict) -> dict:
-    started = _http("POST", "/run", {"physics": physics, "params": params})
+def f3_run(physics: str, params: dict, plan: dict | None = None) -> dict:
+    body = {"physics": physics, "params": params}
+    if plan is not None:
+        body["plan"] = plan
+    started = _http("POST", "/run", body)
     run_id = started["run_id"]
     t0 = time.time()
     status = started.get("status", "pending")
@@ -82,20 +102,34 @@ def f3_run(physics: str, params: dict) -> dict:
 
 
 # ── f4 Reviewer ─────────────────────────────────────────────────────────────
+_VERDICT = __import__("re").compile(r"^\s*\**\s*VERDICT\s*:\s*(VALID|INVALID)\b", __import__("re").I)
+
+
+def parse_verdict(review: str):
+    """Return True/False from the explicit VERDICT token, or None if absent.
+    v1.0 used ``"valid" in review.lower()``, which also matched 'invalid'."""
+    m = _VERDICT.match(review or "")
+    return None if m is None else (m.group(1).upper() == "VALID")
+
+
 def f4_review(run_id: str) -> dict:
+    """One-sentence LLM reading of the run's metrics. Recorded with the run;
+    it does not gate anything (the Skeptic's verdict is binding)."""
     try:
         rec = _http("GET", f"/runs/{run_id}")
     except Exception as e:
         return {"valid": False, "review": f"could not fetch run: {e}"}
     metrics = {k: v for k, v in rec.get("metrics", {}).items() if "series" not in k}
     llm = get_client()
-    sys_p = ("You are reviewing a grain-growth phase-field result. In one "
-             "sentence, state whether the metrics indicate a physically valid "
+    sys_p = ("You are reviewing a grain-growth phase-field result. Begin your "
+             "reply with exactly 'VERDICT: VALID' or 'VERDICT: INVALID', then "
+             "one sentence on whether the metrics indicate a physically valid "
              "run (parabolic kinetics, grain reduction). Be terse.")
     review = llm.complete(system=sys_p,
                           messages=[{"role": "user", "content": f"metrics={metrics}"}],
                           max_tokens=80)
     return {"metrics": metrics, "review": review.strip(),
+            "valid": parse_verdict(review),
             "usage_f4": get_client().last_usage.__dict__.copy()}
 
 
@@ -103,8 +137,9 @@ def f4_review(run_id: str) -> dict:
 # -- f6 Skeptic (physics-grounded falsification) -----------------------------
 def f6_skeptic(run_id: str, physics: str, params: dict) -> dict:
     """Adversarially falsify the completed run against physics invariants.
-    Distinct from the Reviewer (f4): f4 asks 'does this look valid?' (LLM);
-    f6 applies exact/quantitative physics laws and returns a verdict."""
+    Distinct from the Reviewer (f4): f4 attaches a non-gating LLM note;
+    f6 is deterministic code that applies physics laws and returns the binding
+    verdict. No language model enters it."""
     try:
         rec = _http("GET", f"/runs/{run_id}")
     except Exception as e:
@@ -126,20 +161,28 @@ def f6_skeptic(run_id: str, physics: str, params: dict) -> dict:
             "skeptic_diagnosis": verdict.get("diagnosis", "")}
 
 
-def orchestrate(physics: str, params: dict, backend_name: str) -> dict:
+def orchestrate(physics: str, params: dict, backend_name: str,
+                plan: dict | None = None, architect_note: bool = True) -> dict:
+    """Structured path: run one parameter set through f2-f6. ``plan`` (from the
+    v1.1 Architect) is recorded with the run; ``architect_note`` keeps the v1.0
+    one-sentence plausibility note for structured calls."""
     t0 = time.time()
     row = {"backend": backend_name,
            "model": os.environ.get("LLM_MODEL", "?"),
            "provider": os.environ.get("LLM_PROVIDER", "anthropic"),
            "physics": physics, "params": params}
     try:
-        a = f1_architect(physics, params); row.update(architect_note=a["architect_note"])
+        if architect_note:
+            a = f1_architect(physics, params); row.update(architect_note=a["architect_note"])
         i = f2_input(physics, params);      row.update(input_ok=i["input_ok"],
-                                                       input_lines=i["line_count"])
+                                                       input_lines=i["line_count"],
+                                                       g1_method=i["g1_method"],
+                                                       gate=i.get("gate"))
         if not i["input_ok"]:
-            row.update(completed=False, valid=False, stage_failed="f2_input")
+            row.update(completed=False, valid=False,
+                       stage_failed="gate" if i["g1_method"] == "gate" else "f2_input")
             return _finish(row, t0)
-        r = f3_run(physics, params);        row.update(run_id=r["run_id"],
+        r = f3_run(physics, params, plan);        row.update(run_id=r["run_id"],
                                                        completed=r["completed"],
                                                        run_status=r["status"],
                                                        wall_s=r["wall_s"])
@@ -148,7 +191,7 @@ def orchestrate(physics: str, params: dict, backend_name: str) -> dict:
             return _finish(row, t0)
         v = f4_review(r["run_id"])
         row.update(review=v.get("review", ""),
-                   valid="valid" in v.get("review", "").lower(),
+                   valid=v.get("valid"),
                    metrics=v.get("metrics", {}))
 
         # f6 Skeptic: physics-grounded falsification of the completed run
@@ -214,6 +257,11 @@ def orchestrate_with_recovery(physics: str, params: dict,
 
             # generate
             i = f2_input(physics, params_try)
+            if i.get("g1_method") == "gate":
+                # rejected before any compute: not a correctable failure
+                attempt_rec.update(stage="gate", gate=i.get("gate"), diagnosis=None)
+                history.append(attempt_rec)
+                break
             if not i["input_ok"]:
                 diag = {"class": "GENERATION_FAILED",
                         "evidence": "f2 produced no input", "reason": "generation failed"}
@@ -269,6 +317,49 @@ def orchestrate_with_recovery(physics: str, params: dict,
     return _finish(row, t0)
 
 
+def orchestrate_from_prompt(prompt: str, backend_name: str, recovery: bool = False,
+                            client=None) -> dict:
+    """v1.1: natural-language request -> Architect plan -> f2..f6 for every
+    configuration of the plan (one run, or one per sweep value). A 'clarify'
+    or 'unsupported' result is returned without running anything. For a
+    temperature sweep the Skeptic's cross-run Arrhenius test is applied to the
+    credible runs."""
+    from automoose.agents import architect
+    t0 = time.time()
+    res = architect.plan(prompt, client=client)
+    row = {"backend": backend_name, "model": os.environ.get("LLM_MODEL", "?"),
+           "provider": os.environ.get("LLM_PROVIDER", "anthropic"), "prompt": prompt,
+           "architect_status": res["status"],
+           "architect": {k: v for k, v in res.items() if k != "attempts"},
+           "architect_attempts": res.get("attempts", [])}
+    if res["status"] != "plan":
+        row.update(completed=False, credible=None, stage_failed=f"f1_{res['status']}")
+        return _finish(row, t0)
+    physics, base, sweep = res["physics"], res["params"], res.get("sweep")
+    configs = [base] if not sweep else [{**base, sweep["param"]: v} for v in sweep["values"]]
+    plan_rec = {k: res[k] for k in ("provenance", "rationale", "assumptions", "objective",
+                                    "material", "sweep", "warnings") if k in res}
+    runner = orchestrate_with_recovery if recovery else orchestrate
+    runs = []
+    for c in configs:
+        if recovery:
+            runs.append(runner(physics, c, backend_name))
+        else:
+            runs.append(runner(physics, c, backend_name, plan=plan_rec, architect_note=False))
+    row["physics"] = physics
+    if len(runs) == 1:
+        row.update({k: v for k, v in runs[0].items() if k not in ("backend", "model", "provider")})
+    else:
+        row["runs"] = runs
+        row["completed"] = all(r.get("completed") for r in runs)
+        row["credible"] = all(r.get("credible") is True for r in runs)
+        if sweep["param"] == "T":
+            rates = [(c["T"], (r.get("metrics") or {}).get("parabolic_k"))
+                     for c, r in zip(configs, runs) if r.get("credible") is True]
+            row["arrhenius"] = skeptic.arrhenius_consistency(rates)
+    return _finish(row, t0)
+
+
 def _finish(row: dict, t0: float) -> dict:
     row["total_wall_s"] = round(time.time() - t0, 1)
     return row
@@ -279,8 +370,13 @@ def main():
     ap.add_argument("--physics", default="grain_growth")
     ap.add_argument("--params", default='{"T": 800, "num_grains": 50}')
     ap.add_argument("--backend-name", default=os.environ.get("LLM_MODEL", "model"))
+    ap.add_argument("--prompt", default=None,
+                    help="v1.1: plan from a natural-language request instead of --params")
     a = ap.parse_args()
-    row = orchestrate(a.physics, json.loads(a.params), a.backend_name)
+    if a.prompt:
+        row = orchestrate_from_prompt(a.prompt, a.backend_name)
+    else:
+        row = orchestrate(a.physics, json.loads(a.params), a.backend_name)
     print(json.dumps(row, indent=2))
 
 

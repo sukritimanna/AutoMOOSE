@@ -32,7 +32,7 @@ from mcp.types import (
 # ── Config ─────────────────────────────────────────────────────────────────
 AUTOMOOSE_URL = os.environ.get("AUTOMOOSE_URL", "http://localhost:8000")
 SERVER_NAME   = "automoose"
-SERVER_VERSION = "1.0.0"
+SERVER_VERSION = "1.1.0"
 
 # ── Server instance ─────────────────────────────────────────────────────────
 server = Server(SERVER_NAME)
@@ -241,6 +241,24 @@ TOOLS = [
                 },
             },
             "required": ["run_id"],
+        },
+    ),
+    Tool(
+        name="plan_simulation",
+        description=(
+            "v1.1 Architect: turn a natural-language request into a validated "
+            "simulation plan (physics, parameters with per-parameter provenance), "
+            "a clarification request when essential information is missing, or "
+            "'unsupported' when no plugin covers the physics. Plans only; pass the "
+            "returned physics and params to run_simulation (or run_sweep) to run."
+        ),
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "prompt": {"type": "string",
+                           "description": "The user's request in plain language"},
+            },
+            "required": ["prompt"],
         },
     ),
     Tool(
@@ -472,6 +490,13 @@ async def handle_call_tool(name: str, arguments: dict) -> CallToolResult:
             run_id = arguments["run_id"]
             data   = await _post(f"/stop/{run_id}", {})
             return _text({"run_id": run_id, "status": data.get("status")})
+
+        # ── plan_simulation (v1.1) ────────────────────────────────────────
+        elif name == "plan_simulation":
+            async with httpx.AsyncClient(timeout=120) as client:
+                r = await client.post(f"{AUTOMOOSE_URL}/plan", json={"prompt": arguments["prompt"]})
+                r.raise_for_status()
+                return _text(r.json())
 
         # ── health_check ──────────────────────────────────────────────────
         elif name == "health_check":

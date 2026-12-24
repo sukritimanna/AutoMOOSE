@@ -68,6 +68,19 @@ PLUGIN = {
     "sweepable":   ["c0", "kappa", "M", "W", "noise", "end_time"],
     "result_keys": ["domains_initial", "domains_final", "coarsening_exponent",
                     "coarsening_R2", "c_conservation_drift", "energy_monotone"],
+    "interpretation_prompt": (
+        "You are an expert in Cahn-Hilliard phase-field simulation of spinodal "
+        "decomposition. Given simulation metrics, provide a concise, quantitative "
+        "interpretation (3-5 sentences). Always comment on: (1) mass "
+        "conservation (relative drift of the composition integral), (2) whether "
+        "the free energy decreased, (3) domain coarsening and its exponent "
+        "relative to the Lifshitz-Slyozov value of 1/3."),
+    "interpretation_fields": [
+        ("T", "Temperature (K)"), ("c_conservation_rel", "Relative composition drift"),
+        ("energy_initial", "Initial free energy"), ("energy_final", "Final free energy"),
+        ("energy_rises", "Free-energy increases (steps)"), ("domains_initial", "Initial domains"),
+        ("domains_final", "Final domains"), ("coarsening_exponent", "Coarsening exponent"),
+        ("coarsening_R2", "Coarsening fit R2"), ("final_time", "Final time")],
     "system_prompt": ("You are a MOOSE Cahn-Hilliard spinodal decomposition expert. "
                       "You set up split-form CH simulations of conserved-composition "
                       "phase separation, validate mass conservation and free-energy "
@@ -128,6 +141,57 @@ def _constants_block(fe_mode, kappa, M):
 
 
 # ── main generator ──────────────────────────────────────────────────────────
+# ── v1.1: parameter schema and plausibility gate ─────────────────────────
+PARAM_SPEC = {
+    "preset":    {"type": "str", "enum": [], "settable": "yes", "doc": "validated configuration bundle"},
+    "dim":       {"type": "int", "enum": [2, 3], "settable": "yes", "doc": "spatial dimension"},
+    "fe_mode":   {"type": "str", "enum": ["double_well", "FeCr"], "settable": "yes",
+                  "doc": "local free energy: model double well or CALPHAD-style Fe-Cr"},
+    "c0":        {"type": "float", "min": 0.0, "max": 1.0, "settable": "yes", "doc": "mean composition (mole fraction)"},
+    "noise":     {"type": "float", "min": 0.0, "max": 0.2, "settable": "yes", "doc": "amplitude of the initial noise"},
+    "xmax":      {"type": "float", "min": 1.0, "max": 10000.0, "settable": "yes", "doc": "domain size x"},
+    "ymax":      {"type": "float", "min": 1.0, "max": 10000.0, "settable": "yes", "doc": "domain size y"},
+    "zmax":      {"type": "float", "min": 1.0, "max": 10000.0, "settable": "yes", "doc": "domain size z (3D)"},
+    "nx":        {"type": "int", "min": 4, "max": 1000, "settable": "yes", "doc": "elements in x"},
+    "ny":        {"type": "int", "min": 4, "max": 1000, "settable": "yes", "doc": "elements in y"},
+    "nz":        {"type": "int", "min": 4, "max": 1000, "settable": "yes", "doc": "elements in z (3D)"},
+    "end_time":  {"type": "float", "min": 0.1, "max": 1.0e7, "settable": "yes", "doc": "simulated time"},
+    "rand_seed": {"type": "int", "min": 0, "max": 2147483647, "settable": "yes", "doc": "random seed of the noise"},
+    "W":         {"type": "float", "min": 1e-6, "max": 1e6, "settable": "user_only", "doc": "double-well barrier height"},
+    "kappa":     {"type": "float", "min": 1e-6, "max": 1e6, "settable": "user_only", "doc": "gradient energy coefficient"},
+    "M":         {"type": "float", "min": 1e-9, "max": 1e9, "settable": "user_only", "doc": "mobility"},
+}
+PARAM_SPEC["preset"]["enum"] = list(PLUGIN["presets"])
+MATERIALS = ["double-well model alloy", "Fe-Cr"]
+OBJECTIVES = ["microstructure", "coarsening"]
+
+
+def plausibility(p: dict):
+    """Physical checks of a complete parameter set. Returns (errors, warnings)."""
+    errors, warnings = [], []
+    c0, noise = float(p["c0"]), float(p["noise"])
+    if not 0.0 < c0 < 1.0:
+        errors.append(f"c0 = {c0} must lie strictly between 0 and 1")
+    elif noise >= min(c0, 1.0 - c0):
+        errors.append(f"noise {noise} would push the composition outside (0, 1) around c0 = {c0}")
+    if p.get("fe_mode", "double_well") == "double_well":
+        # f = W c^2 (1-c)^2 has f'' < 0 for c in (1/2 - 1/(2*sqrt3), 1/2 + 1/(2*sqrt3))
+        lo, hi = 0.5 - 0.5 / 3 ** 0.5, 0.5 + 0.5 / 3 ** 0.5
+        if 0.0 < c0 < 1.0 and not lo < c0 < hi:
+            warnings.append(f"c0 = {c0} lies outside the spinodal window ({lo:.3f}, {hi:.3f}): "
+                            f"the alloy is metastable and will not decompose spinodally")
+        lam = (float(p["kappa"]) / float(p["W"])) ** 0.5
+        lv = int(p.get("uniform_refine", 0)) + (int(p.get("max_h_level", 0)) if p.get("use_adaptivity") else 0)
+        hs = [float(p["xmax"]) / int(p["nx"]), float(p["ymax"]) / int(p["ny"])]
+        if int(p.get("dim", 2)) == 3:
+            hs.append(float(p["zmax"]) / int(p["nz"]))
+        h = max(hs) / 2 ** lv
+        if h > lam / 2:
+            errors.append(f"interface under-resolved: finest element {h:.3g} > lambda/2 = {lam/2:.3g} "
+                          f"(lambda = sqrt(kappa/W))")
+    return errors, warnings
+
+
 def generate_input(
     run_name="spinodal", dim=2,
     nx=100, ny=100, nz=20,
