@@ -43,7 +43,12 @@ PLUGIN = {
         "M":          1.0,             # mobility (double_well mode)
         # Solver
         "preconditioner": "asm",
-        "nl_max_its": 50, "nl_abs_tol": 1e-9,
+        # v1.1.2: tight nonlinear tolerances. The drift of integral(c) and the
+        # free-energy rises are set by the nonlinear-solver tolerance, not by the
+        # mesh or the time step (Fe-Cr refinement study, DD Section 3.3): at
+        # nl_abs_tol 1e-9 the drift reached 1e-6 to 3e-5; at 1e-11 / 1e-10 it was
+        # 3e-8 with no energy rise.
+        "nl_max_its": 50, "nl_abs_tol": 1e-11, "nl_rel_tol": 1e-10,
         "l_max_its":  30, "l_tol": 1e-6,
         "optimal_iterations": 7,
         # Time
@@ -200,7 +205,7 @@ def generate_input(
     periodic_x=True, periodic_y=True, periodic_z=True,
     c0=0.4677, noise=0.02, rand_seed=210,
     fe_mode="double_well", W=1.0, kappa=0.5, M=1.0,
-    preconditioner="asm", nl_max_its=50, nl_abs_tol=1e-9,
+    preconditioner="asm", nl_max_its=50, nl_abs_tol=1e-11, nl_rel_tol=1e-10,
     l_max_its=30, l_tol=1e-6, optimal_iterations=7,
     time_mode="end_time", end_time=100.0, num_steps=500,
     dt_start=0.1, dt_cutback=0.8, dt_growth=1.5,
@@ -374,6 +379,7 @@ def generate_input(
   l_tol = {l_tol}
   nl_max_its = {nl_max_its}
   nl_abs_tol = {nl_abs_tol}
+  nl_rel_tol = {nl_rel_tol}
   {time_block}
   petsc_options_iname = '-pc_type -ksp_gmres_restart -sub_ksp_type -sub_pc_type -pc_asm_overlap'
   petsc_options_value = '{preconditioner} 31 preonly ilu 1'
@@ -441,7 +447,12 @@ def parse_results(csv_data: dict) -> dict:
         m["domains_initial"] = nf[0]
         m["domains_final"]   = nf[-1]
         m["num_features_series"] = nf
-        pts = [(ti, ni) for ti, ni in zip(t, nf) if ti > 0 and ni and ni > 0]
+        # v1.1.2: domains appear only once the composition separates (N(0) is
+        # usually 0), so coarsening is measured from the peak domain count on.
+        ip = max(range(len(nf)), key=lambda i: nf[i])
+        m["domains_peak"] = nf[ip]
+        m["time_domains_peak"] = t[ip]
+        pts = [(ti, ni) for ti, ni in zip(t[ip:], nf[ip:]) if ti > 0 and ni and ni > 0]
         if len(pts) >= 4:
             xs = [math.log(p[0]) for p in pts]
             ys = [math.log(p[1] ** (-0.5)) for p in pts]   # log L,  L = N^(-1/2)

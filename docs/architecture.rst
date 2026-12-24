@@ -1,112 +1,100 @@
 Architecture
 ============
 
-AutoMOOSE implements a **six-agent pipeline** with a plugin registry, a
-model-agnostic LLM backend, a pluggable execution backend (local or HPC), and
-an MCP interface layer.
+AutoMOOSE implements a six-stage pipeline with a plugin registry, a
+model-agnostic language-model client, a pre-run gate, and an MCP interface.
+Only three stages call a language model: the Architect (free-text planning),
+the Reviewer (a non-gating note) and the Visualization agent (interpretation).
 
 Agent Pipeline
 --------------
 
 .. code-block:: text
 
-   User Query
+   Request (form · REST · MCP · free text)
        │
        ▼
-   f₁  Architect ──────────► Plugin Registry
-       │                           │
-       ▼                           ▼
-   f₂  Input Writer  ◄────── generate_input(**params)
-     ├── Meshing sub-agent
-     ├── Variables sub-agent
-     ├── Kernels sub-agent
-     ├── Materials sub-agent
-     ├── Postprocessors sub-agent
-     └── Executioner sub-agent
+   f₁  Architect (LLM; free text only) ──► Plugin Registry
        │
        ▼
-   f₃  Runner ──────────────► Execution Backend (local | HPC)
-       │                           │
-       │                           ▼
-       │                       MOOSE Executable
-       ▼
-   f₄  Reviewer ────────────► screen: did the run complete and look valid?
+   pre-run gate ──► parameter ranges, mesh vs. interface width
        │
        ▼
-   f₅  Visualization ◄─────── parse_results(csv_data)
+   f₂  Input Writer ◄── generate_input(**params)   (validated template)
        │
        ▼
-   f₆  Skeptic ─────────────► physics-grounded falsification (verdict)
+   f₃  Runner ──► MOOSE (local process) ──► solver log + CSV
        │
-       ▼   (falsified + recoverable)
-   recovery.py ─────────────► classify failure → bounded correction → re-run
+       ▼
+   f₆  Skeptic ──► physics tests → binding verdict
+       │
+       ▼
+   f₅  Visualization ──► fits + interpretation (LLM, given the verdict)
+
+   Orchestrator (separate client of the backend):
+       f₄  Reviewer ──► completed? + non-gating LLM note
+       recovery.py ──► failed or falsified → one rule-based correction → re-run
 
 The pipeline is formally :math:`\mathcal{S} = f_5 \circ f_6 \circ f_4 \circ
-f_3 \circ f_2 \circ f_1(\mathcal{U})` and partitions into three layers:
-**cognitive** (f₁, f₂), **execution** (f₃, f₄), and **epistemic** (f₅, f₆) —
-reframing the workflow from software stages into the epistemic roles
-*generate*, *execute*, and *verify*.
+f_3 \circ f_2 \circ f_1(\mathcal{U})`. The backend runs
+f₁ → f₂ → f₃ → f₆ → f₅; the Reviewer and the recovery module run in the
+orchestrator.
 
 Agents
 ------
 
 f₁ Architect
 ~~~~~~~~~~~~
-Decomposes the user's natural-language problem description into structured
-simulation parameters, selecting physics, boundary conditions, and solver
-settings, and routes the specification to the plugin registry.
+Turns a free-text request into a plan validated against the plugin's parameter
+schema, with the provenance of each value (user, inferred or default), or
+returns a clarifying question, or declines unsupported physics. Solver
+numerics are locked; material parameters are taken only from values the user
+states. Structured requests skip planning. See :doc:`agents`.
 
 f₂ Input Writer
 ~~~~~~~~~~~~~~~
-Generates a valid MOOSE ``.i`` input file via six coordinated sub-agents, each
-responsible for one MOOSE input block:
-
-- **Meshing** — mesh type, element size, dimensions
-- **Variables** — field variable declarations
-- **Kernels** — PDE kernel specifications
-- **Materials** — material property definitions
-- **Postprocessors** — output quantity definitions
-- **Executioner** — solver type, time-stepping, convergence criteria
+Deterministic code: fills the plugin's validated template, which contains the
+six MOOSE input blocks (mesh, variables, kernels, materials, postprocessors,
+executioner). ``POST /check_input`` lets MOOSE parse the input without running
+it (gate G1).
 
 f₃ Runner
 ~~~~~~~~~
-Executes the simulation on the configured **execution backend** — a local
-subprocess or a remote HPC/SLURM job (see :doc:`execution`) — streams the
-solver log, and writes a self-contained, timestamped run directory under
-``runs/`` with a full provenance manifest.
+Starts MOOSE as a local process, streams the solver log, and writes a
+self-contained, timestamped run directory under ``runs/`` with a provenance
+record. For HPC batches see :doc:`execution`.
 
 f₄ Reviewer
 ~~~~~~~~~~~
-Screens the completed run — an *operational* check: did the simulation reach a
-terminal state and do the metrics look physically valid? Correction is handled downstream by the closed-loop recovery
-module acting on the Skeptic's verdict.
-
-f₅ Visualization
-~~~~~~~~~~~~~~~~
-Reads postprocessor CSV via ``parse_results()``, extracts quantitative
-observables (kinetics, Arrhenius fits), and generates figures and a
-natural-language interpretation.
+Runs in the orchestrator. Completion is read from the run status and solver
+log; a language model adds a one-sentence note opening with
+``VERDICT: VALID`` or ``VERDICT: INVALID``, which is recorded but gates nothing.
 
 f₆ Skeptic
 ~~~~~~~~~~
-Adversarially tests each completed, successful run against physics-grounded
-falsification invariants — a *physical* check, distinct from the Reviewer:
-should we believe the result? For grain growth it tests monotonicity,
-asymptotic behavior, parabolic Burke–Turnbull scaling, numerical integrity,
-and cross-run Arrhenius consistency; for conserved Cahn–Hilliard dynamics it
-tests the exact laws of mass conservation and free-energy dissipation, plus
-coarsening. Each invariant returns a verdict and, on failure, a diagnosis. The
-Skeptic falsifies.
+Deterministic and binding. For grain growth: grain-count monotonicity (T1),
+initial grain count (T2), parabolic 1/N–t scaling with R² ≥ 0.90 (T3), and
+reaching the target end time (T5), plus cross-run Arrhenius consistency. For
+spinodal decomposition: mass conservation to a relative drift of 10⁻⁶ (S1), no
+increase of the free energy (S2), and coarsening measured from the peak domain
+count (S3). Each failed test comes with a diagnosis.
 
-Closed-loop recovery
-~~~~~~~~~~~~~~~~~~~~~~
-When the Skeptic falsifies a run for a recoverable reason (for example a
-time-step divergence), a separate module, ``recovery.py``, classifies the
-failure and applies a bounded correction — such as a time-step cutback
-:math:`\Delta t \leftarrow \alpha\,\Delta t` — and re-runs the pipeline.
-Detection (Skeptic) is deliberately kept distinct from correction (recovery):
-a corrected run is accepted only if it re-completes **and** the Skeptic
-re-admits it. All recovery actions are logged for auditability.
+f₅ Visualization
+~~~~~~~~~~~~~~~~
+Reads the postprocessor CSV via ``parse_results()``, fits the kinetics in code,
+and asks the language model for a short interpretation, given the Skeptic's
+verdict.
+
+Recovery
+~~~~~~~~
+Driven by the orchestrator (``orchestrate_with_recovery``). ``recovery.py``
+classifies a failed or falsified run and applies one rule: kinetics not
+asymptotic → ``end_time`` × 2 (up to 16 000); divergence or NaN → initial time
+step ÷ 2 and a tighter cutback; spurious nucleation → one more refinement and
+time step ÷ 2; mesh resolution → ``nx``, ``ny`` × 1.5; otherwise no automatic
+edit. At most three attempts; physical parameters are never changed, and every
+edit is recorded as ``{from, to, why}``. A corrected run is accepted only if it
+completes and the Skeptic admits it.
 
 Model-Agnostic Backend
 ----------------------
@@ -118,16 +106,11 @@ open-weights model behind an OpenAI-compatible endpoint. Switching backends is
 a configuration change, not a code change, so the framework does not depend on
 any single model or provider remaining available.
 
-Execution Backend
------------------
+Where Simulations Run
+---------------------
 
-The Runner targets a pluggable execution backend selected by configuration:
-
-- **local** — runs MOOSE as a subprocess on the current machine.
-- **hpc** — stages files to NERSC Perlmutter, submits a SLURM job, polls it,
-  and fetches results back.
-
-See :doc:`execution` for setup and usage of both backends.
+The backend runs MOOSE as a local process. HPC batches are generated locally,
+run by a Slurm script and scored afterwards; see :doc:`execution`.
 
 Plugin Registry
 ---------------
@@ -163,5 +146,6 @@ MCP Interface
 -------------
 
 AutoMOOSE exposes its capabilities via a **Model Context Protocol (MCP)**
-server (Starlette/uvicorn, port 8001) over stdio and SSE transports.
+server (Starlette/uvicorn, port 8001) with eleven tools over stdio and SSE
+transports; each tool is one HTTP call to the backend.
 See :doc:`mcp_interface` for full tool documentation.

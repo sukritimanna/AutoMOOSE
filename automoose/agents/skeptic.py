@@ -258,7 +258,8 @@ def _load_spinodal(csv_path):
 def falsify_spinodal(task_dir):
     """Falsify a spinodal run against exact Cahn-Hilliard invariants."""
     d = Path(task_dir)
-    log_p = d / f"{d.name}.log"
+    log_p = next((p for p in (d / f"{d.name}.log", d / "run.log") if p.exists()),
+                 d / f"{d.name}.log")
     # CSV may be <base>.csv or <name>_out.csv
     csv_p = None
     for cand in [d / "spinodal.csv", d / f"{d.name}.csv", d / f"{d.name}_out.csv"]:
@@ -273,8 +274,11 @@ def falsify_spinodal(task_dir):
     fatal = False; r5 = "no fatal solver breakdown"
     if log_p.exists():
         txt = log_p.read_text(errors="ignore")
-        if re.search(r"MPI_Abort|application called MPI_Abort|Solve Did NOT Converge|reached minimum", txt):
-            fatal = True; r5 = "fatal solver breakdown (abort / min-dt)"
+        # v1.1.2: "Solve Did NOT Converge" and "Aborting as solve did not converge"
+        # are printed at every normal time-step cutback, so only an MPI abort is
+        # fatal here; a run that never advanced in time is caught below (as in T5).
+        if re.search(r"MPI_Abort|application called MPI_Abort", txt):
+            fatal = True; r5 = "fatal solver breakdown (MPI abort)"
     tests["S0_numerical"] = {"pass": not fatal, "reason": r5}
 
     if csv_p is None:
@@ -311,10 +315,16 @@ def falsify_spinodal(task_dir):
     else:
         tests["S2_dissipation"] = {"pass": False, "reason": "no total_energy series"}
 
-    # S3 coarsening: domain count decreases and follows a power law L~t^p
+    if len(t) >= 2 and t[-1] <= t[0]:
+        tests["S0_numerical"] = {"pass": False, "reason": "no time advance (run did not progress)"}
+
+    # S3 coarsening: domain count decreases and follows a power law L~t^p.
+    # v1.1.2: domains exist only after the composition separates (the count at
+    # t = 0 is usually 0), so coarsening is measured from the peak count on.
     if len(nf) >= 4 and len(t) >= 4:
-        coarsened = nf[-1] < nf[0]
-        pts = [(ti, ni) for ti, ni in zip(t, nf) if ti > 0 and ni and ni > 0]
+        ip = max(range(len(nf)), key=lambda i: nf[i])
+        coarsened = nf[-1] < nf[ip]
+        pts = [(ti, ni) for ti, ni in zip(t[ip:], nf[ip:]) if ti > 0 and ni and ni > 0]
         r2 = None; p_exp = None
         if len(pts) >= 4:
             xs = [math.log(x) for x, _ in pts]
@@ -325,7 +335,8 @@ def falsify_spinodal(task_dir):
         tests["S3_coarsening"] = {
             "pass": ok3, "exponent": (round(p_exp, 4) if p_exp is not None else None),
             "R2": (round(r2, 4) if r2 is not None else None),
-            "reason": (f"coarsening N:{nf[0]:.0f}->{nf[-1]:.0f}, "
+            "N_peak": nf[ip], "t_peak": t[ip],
+            "reason": (f"coarsening N:{nf[ip]:.0f}->{nf[-1]:.0f} from t={t[ip]:.3g}, "
                        f"L~t^{p_exp:.3f} (R2={r2:.2f})" if r2 is not None
                        else "insufficient coarsening data")
                       + ("" if ok3 else " -- coarsening not established")}

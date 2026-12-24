@@ -61,13 +61,14 @@ Then connect any MCP client to `http://localhost:8001/sse`.
 
 | Tool | Description |
 |------|-------------|
+| `plan_simulation` | Turn a free-text request into a validated plan (or a clarifying question); runs nothing |
 | `health_check` | Verify backend is up and MOOSE executables are found |
 | `list_plugins` | List all physics plugins with params and sweep fields |
 | `generate_input` | Preview a MOOSE `.i` file without running |
 | `run_simulation` | Launch a single simulation, returns `run_id` |
 | `run_sweep` | Launch parallel sweep over a parameter list |
 | `get_run_status` | Poll status: pending / running / done / failed |
-| `get_results` | Retrieve metrics (N(t), R², dN/dt, etc.) |
+| `get_results` | Retrieve metrics and the Skeptic's verdict |
 | `list_runs` | Browse run history with optional filters |
 | `get_log_tail` | Read last N lines of MOOSE stdout log |
 | `stop_run` | Terminate an active simulation |
@@ -75,6 +76,8 @@ Then connect any MCP client to `http://localhost:8001/sse`.
 ---
 
 ## Example Chat Session (Claude Desktop)
+
+*Illustrative exchange; the numbers are not from a real run.*
 
 > **User:** Run a grain growth simulation at T=450K with 20 grains on a 2D mesh.
 >
@@ -96,4 +99,4 @@ Then connect any MCP client to `http://localhost:8001/sse`.
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `AUTOMOOSE_URL` | `http://localhost:8000` | AutoMOOSE FastAPI backend URL |
-| `ANTHROPIC_API_KEY` | — | Only needed if backend Chat is used |
+| `LLM_PROVIDER`, `LLM_MODEL`, `LLM_BASE_URL`, `LLM_API_KEY` | see `config.env.example` | Language-model backend used by the AutoMOOSE backend (Anthropic or any OpenAI-compatible endpoint) |

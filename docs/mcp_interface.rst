@@ -13,15 +13,16 @@ Server Details
 - **Port**: ``8001``
 - **Framework**: Starlette / uvicorn
 
-The MCP server acts as a hub, routing tool calls from external clients to the
-six-agent pipeline and plugin registry. Validation, falsification, and recovery
-run **inside** the backend pipeline that ``run_simulation`` and ``run_sweep``
-invoke, rather than as separately callable tools.
+The MCP server is a thin translator: each tool call becomes one HTTP request to
+the FastAPI backend, which holds the pipeline and the plugin registry. The
+Skeptic runs inside the backend on every completed run, and ``get_results``
+returns its verdict. Recovery is not an MCP tool; it runs in the orchestrator
+(``orchestrate_with_recovery``).
 
 Available Tools
 ---------------
 
-The server exposes ten tools:
+The server exposes eleven tools:
 
 .. list-table::
    :header-rows: 1
@@ -29,6 +30,8 @@ The server exposes ten tools:
 
    * - Tool Name
      - Description
+   * - ``plan_simulation``
+     - Turn a free-text request into a validated plan, a clarifying question, or a refusal; runs nothing
    * - ``health_check``
      - Verify the backend is up and the MOOSE executables are found
    * - ``list_plugins``
@@ -42,7 +45,7 @@ The server exposes ten tools:
    * - ``get_run_status``
      - Poll status: pending / running / done / failed
    * - ``get_results``
-     - Retrieve metrics (``N(t)``, ``R²``, ``dN/dt``, …)
+     - Retrieve metrics and the Skeptic's verdict
    * - ``list_runs``
      - Browse run history with optional filters
    * - ``get_log_tail``

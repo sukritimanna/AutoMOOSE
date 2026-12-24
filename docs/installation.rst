@@ -41,8 +41,7 @@ Set the core values in ``config.env``:
 
 .. code-block:: bash
 
-   # execution backend
-   EXECUTION_BACKEND=local
+   # MOOSE executable (the backend runs MOOSE locally)
    MOOSE_EXEC=/path/to/your/moose/phase_field-opt
    RUNS_DIR=./runs
 
@@ -50,6 +49,8 @@ Set the core values in ``config.env``:
    LLM_PROVIDER=anthropic
    LLM_MODEL=claude-sonnet-4-6
    # provider credentials as required, e.g. ANTHROPIC_API_KEY=...
+   # or any OpenAI-compatible endpoint (vLLM, Ollama):
+   # LLM_PROVIDER=openai  LLM_BASE_URL=http://localhost:11434/v1  LLM_MODEL=qwen2.5:32b-instruct-q4_K_M
 
 For HPC execution, additionally set the ``HPC_*`` values described in
 :doc:`execution`.

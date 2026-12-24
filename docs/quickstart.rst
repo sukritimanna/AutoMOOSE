@@ -77,12 +77,10 @@ for batch benchmarks and HPC sweeps:
 Choosing where it runs
 ----------------------
 
-Set the execution backend in ``config.env`` (see :doc:`execution`):
-
-.. code-block:: bash
-
-   EXECUTION_BACKEND=local   # run on this machine
-   EXECUTION_BACKEND=hpc     # run on NERSC Perlmutter via SLURM
+The backend starts MOOSE as a local process, using the executable set by
+``MOOSE_EXEC`` in ``config.env``. Large batches (for example the benchmark on
+NERSC Perlmutter) are generated locally, run by a Slurm script on the cluster,
+and scored afterwards; see :doc:`execution`.
 
 Monitor Runs
 ------------

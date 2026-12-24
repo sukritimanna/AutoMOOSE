@@ -39,32 +39,43 @@
 
 ## Overview
 
-**AutoMOOSE** is an agentic AI framework that automates the full lifecycle of [MOOSE](https://mooseframework.inl.gov/) phase-field simulations — from a natural-language problem specification through mesh and input-file construction, job execution, screening, **physics-grounded falsification**, closed-loop recovery, and visualization.
+**AutoMOOSE** is an agentic AI framework that automates the full lifecycle of [MOOSE](https://mooseframework.inl.gov/) phase-field simulations — from a structured request, or a free-text request that the Architect turns into one, through input-file generation from a validated physics plugin, execution, **physics-grounded falsification**, rule-based recovery, and interpretation.
 
 #### Highlights
 
-- 🧠 &nbsp;**Natural language in, simulation out** — describe the physics; AutoMOOSE writes the MOOSE `.i` file, runs it, and reports back. No manual input authoring.
-- 🔬 &nbsp;**Six-agent pipeline** with cleanly separated responsibilities — planning, input generation, execution, screening, falsification, and interpretation.
+- 🧠 &nbsp;**Structured or free-text requests** — a parameter form, REST or MCP call, or a free-text request that the Architect turns into a validated plan (or a clarifying question). The MOOSE `.i` file comes from the plugin's validated template, not from a language model.
+- 🔬 &nbsp;**Six-stage pipeline** with separated responsibilities — planning, input generation, execution, completion review, falsification, and interpretation. Only three stages call a language model: the Architect's planning, the Reviewer's (non-gating) note, and the interpretation text.
 - 🛡️ &nbsp;**Detection separated from correction** — the Skeptic falsifies against physics invariants; a distinct recovery module acts on its verdict.
-- ♻️ &nbsp;**Bounded closed-loop recovery** — numerical-only corrections, capped at `MAX_ATTEMPTS = 3`, with a `{from, to, why}` record for every edit and physical parameters left untouched.
+- ♻️ &nbsp;**Bounded, rule-based recovery** — one numerical correction per diagnosed failure (integration time, time step, mesh refinement or resolution), capped at `MAX_ATTEMPTS = 3`, with a `{from, to, why}` record for every edit and physical parameters left untouched.
+- 🚦 &nbsp;**Pre-run gate** — every request is checked against the plugin's parameter ranges and a mesh-resolution rule before any compute is spent.
 - 🔌 &nbsp;**Plugin registry** — add a new physics domain without changing the agents, backend, MCP server, or UI.
-- 🔗 &nbsp;**Programmatic interfaces** — a Model Context Protocol (MCP) server with ten tools, a FastAPI REST API, and a React frontend.
-- 🧩 &nbsp;**Model-agnostic** — Claude, Qwen, or a self-hosted open-weights model behind an OpenAI-compatible endpoint; a config change, not a code change.
+- 🔗 &nbsp;**Programmatic interfaces** — a Model Context Protocol (MCP) server with eleven tools, a FastAPI REST API, and a React frontend.
+- 🧩 &nbsp;**Model-agnostic** — Anthropic models, or any model behind an OpenAI-compatible endpoint (e.g. vLLM or Ollama serving an open-weights model); a config change, not a code change.
 
-#### The six-agent pipeline
+#### The six-stage pipeline
 
-Formally, `S = f₅ ∘ f₆ ∘ f₄ ∘ f₃ ∘ f₂ ∘ f₁(U)` — read right-to-left, the run-time order is `f₁ → f₂ → f₃ → f₄ → f₆ → f₅`.
+Formally, `S = f₅ ∘ f₆ ∘ f₄ ∘ f₃ ∘ f₂ ∘ f₁(U)`. The backend runs `f₁ → f₂ → f₃ → f₆ → f₅` (the Skeptic before interpretation, which receives its verdict); the Reviewer `f₄` and the recovery module run in the orchestrator, a separate client of the backend.
 
 | Agent | Symbol | Role |
 |-------|:------:|------|
-| Architect | `f₁` | Decomposes user intent into a structured simulation plan |
-| Input Writer | `f₂` | Generates the MOOSE `.i` input file via six sub-agents |
-| Runner | `f₃` | Executes the simulation and monitors it to a terminal state |
-| Reviewer | `f₄` | **Screens** the run — *did it complete and look valid?* |
-| Skeptic | `f₆` | **Adversarially falsifies** the result against physics invariants |
-| Visualization | `f₅` | Extracts observables and writes a natural-language interpretation |
+| Architect | `f₁` | LLM: turns a free-text request into a plan validated against the plugin schema, or asks a question, or declines unsupported physics |
+| Input Writer | `f₂` | Code: fills the plugin's validated template (mesh, variables, kernels, materials, postprocessors, executioner); `POST /check_input` lets MOOSE parse it without running |
+| Runner | `f₃` | Code: starts MOOSE as a local process and streams the solver log to a run record |
+| Reviewer | `f₄` | Code checks completion; an LLM adds a non-gating note (`VERDICT: VALID/INVALID`) |
+| Skeptic | `f₆` | Code: binding physics tests — grain growth T1 monotonicity, T2 initial count, T3 parabolic 1/N–t (R² ≥ 0.90), T5 reached end time; spinodal S1 mass conservation (≤ 10⁻⁶), S2 no energy rise, S3 coarsening |
+| Visualization | `f₅` | Code fits the kinetics; an LLM writes the interpretation, given the Skeptic's verdict |
 
-Detection is deliberately separated from correction: the Skeptic falsifies, and a distinct closed-loop module (`recovery.py`) acts on its verdict — classifying the failure and applying a bounded correction before re-running. Recovery is bounded in three ways: a hard cap of `MAX_ATTEMPTS = 3` per task; corrections that touch only numerical and discretization controls (the time step, floored at `MIN_DT0`; the mesh refinement; the integration window) and never the physical parameters; and a `{from, to, why}` change record for every edit. A corrected run is accepted only if it re-completes **and** the Skeptic re-admits it.
+Detection is deliberately separated from correction: the Skeptic falsifies, and a distinct module (`recovery.py`) acts on its verdict. It classifies the failure and applies one rule:
+
+| Diagnosis | Correction |
+|---|---|
+| kinetics not asymptotic (T3) | `end_time` × 2 (up to 16 000) |
+| solver divergence or NaN | initial time step ÷ 2 (floored at `MIN_DT0`), tighter cutback; more nonlinear iterations for `LinearizedInterface` |
+| spurious nucleation | `uniform_refine` + 1 (up to 4), time step ÷ 2 |
+| mesh resolution | `nx`, `ny` × 1.5 |
+| anything else | no automatic edit; reported |
+
+Recovery is capped at `MAX_ATTEMPTS = 3`, never changes physical parameters, and records `{from, to, why}` for every edit. A corrected run is accepted only if it completes **and** the Skeptic admits it. Recovery runs in the orchestrator's Python API (`automoose.agents.orchestrator.orchestrate_with_recovery`, used by `validate_recovery.py`); the web interface and the MCP tools do not trigger it.
 
 The scientific validation of the framework (a pre-registered grain-growth benchmark, an ensemble Arrhenius analysis, and a second conserved-dynamics domain) is reported in the companion article (see [Citation](#citation)).
 
@@ -73,42 +84,39 @@ The scientific validation of the framework (a pre-registered grain-growth benchm
 ## Architecture
 
 ```
-User Query
+Request (form · REST · MCP · free text)
     │
     ▼
-f₁ Architect ──► Plugin Registry
+f₁ Architect (LLM, free text only) ──► Plugin Registry
     │                   │
     ▼                   ▼
-f₂ Input Writer  ◄── generate_input(**params)
-  ├── Meshing
-  ├── Variables
-  ├── Kernels
-  ├── Materials
-  ├── Postprocessors
-  └── Executioner
+pre-run gate ──► parameter ranges, mesh vs. interface width (refuse before compute)
     │
     ▼
-f₃ Runner ──► Execution Backend (local | HPC/SLURM) ──► MOOSE Executable
+f₂ Input Writer  ◄── generate_input(**params)   (template: mesh · variables · kernels ·
+    │                                             materials · postprocessors · executioner)
+    ▼
+f₃ Runner ──► MOOSE (local process) ──► solver log + CSV
     │
     ▼
-f₄ Reviewer        screen: did it run and look valid?
+f₆ Skeptic ──► physics tests → binding verdict
     │
     ▼
-f₆ Skeptic ──► physics-grounded falsification (verdict)
-    │
-    ▼  (on a falsified, recoverable failure)
-recovery.py ──► classify failure → bounded correction → re-run pipeline
-    │
-    ▼
-f₅ Visualization ──► parse_results(csv_data) → figures + interpretation
+f₅ Visualization ──► parse_results(csv_data) → fits + interpretation (LLM, given the verdict)
+
+Orchestrator (separate client of the backend):
+    f₄ Reviewer ──► completed? + non-gating LLM note
+    recovery.py ──► failed or falsified → one rule-based correction → re-run (≤ 3 attempts)
 ```
+
+The backend starts MOOSE locally. For HPC batches (e.g. the benchmark on NERSC Perlmutter), `stage_inputs.py` generates the inputs through the backend, a Slurm script (`run_evalset_perlmutter.sh`) runs MOOSE on them, and `score_evalset.py` and the Skeptic score the results afterwards; see `docs/execution.md`.
 
 #### Interfaces
 
 | Surface | Tech | Port | Notes |
 |---------|------|:----:|-------|
 | REST API | FastAPI | `8000` | Agent sequencing, SSE log streaming, run records |
-| MCP server | Starlette/uvicorn | `8001` | Ten tools, stdio + SSE transports |
+| MCP server | Starlette/uvicorn | `8001` | Eleven tools, stdio + SSE transports |
 | Frontend | Vite / React | `5173` | Chat, configuration, live logs, results (optional) |
 
 ---
@@ -128,7 +136,7 @@ git clone https://github.com/sukritimanna/AutoMOOSE.git
 cd AutoMOOSE
 
 # Backend
-pip install -r requirements.txt
+pip install -r requirements.txt          # or the pinned set: requirements-lock.txt
 cp config.env.example config.env   # set MOOSE_EXEC and the LLM backend
 
 # Frontend (optional)
@@ -146,7 +154,7 @@ python automoose/mcp_server.py                              # stdio
 python automoose/mcp_server.py --transport sse --port 8001  # SSE
 ```
 
-The pipeline is **model-agnostic**: the provider, model, and endpoint are read from `config.env`, so the same agents run on Claude, Qwen, or a self-hosted open-weights model behind an OpenAI-compatible endpoint — a configuration change, not a code change.
+The pipeline is **model-agnostic**: the provider, model, and endpoint are read from `config.env`, so the same agents run on an Anthropic model or on any model behind an OpenAI-compatible endpoint (`LLM_PROVIDER=openai`, `LLM_BASE_URL=...`, e.g. vLLM or Ollama) — a configuration change, not a code change.
 
 ---
 
@@ -189,14 +197,14 @@ A `stub` plugin is an extension template: its `generate_input` raises `NotImplem
 
 ## MCP Interface
 
-The backend exposes a **Model Context Protocol** server (`automoose/mcp_server.py`) with ten tools, so an external optimizer or active-learning loop can drive AutoMOOSE programmatically:
+The backend exposes a **Model Context Protocol** server (`automoose/mcp_server.py`) with eleven tools, so an external agent or active-learning loop can drive AutoMOOSE programmatically. Each tool is one HTTP call to the backend:
 
 ```
-health_check · list_plugins · generate_input · run_simulation · run_sweep
+plan_simulation · health_check · list_plugins · generate_input · run_simulation · run_sweep
 get_run_status · get_results · list_runs · get_log_tail · stop_run
 ```
 
-Falsification and recovery are not separate tools — they run inside the backend pipeline that `run_simulation` and `run_sweep` invoke. A sweep launches one independent pipeline run per parameter value, each with its own run record and fresh model context.
+Falsification is not a separate tool — the Skeptic runs inside the backend on every completed run, and `get_results` returns its verdict. Recovery is not reachable through MCP; it runs from the orchestrator. A sweep launches one independent pipeline run per parameter value, each with its own run record and fresh model context.
 
 ---
 

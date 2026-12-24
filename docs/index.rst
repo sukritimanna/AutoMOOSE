@@ -12,10 +12,11 @@ AutoMOOSE
 
 **An LLM-driven agentic framework for automated MOOSE phase-field simulations.**
 
-AutoMOOSE orchestrates six specialized AI agents to automate the full
-simulation lifecycle — from natural-language problem specification through
-mesh generation, input file construction, job execution, screening,
-physics-grounded falsification, closed-loop recovery, and visualization.
+AutoMOOSE runs a six-stage pipeline for MOOSE phase-field simulations — from a
+structured request, or a free-text request that the Architect turns into one,
+through input generation from a validated plugin, execution, physics-grounded
+falsification, rule-based recovery, and interpretation. Three stages call a
+language model; the others, including the Skeptic, are deterministic code.
 
 .. toctree::
    :maxdepth: 2

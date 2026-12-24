@@ -7,17 +7,9 @@ locally versus on HPC.
 Selecting an execution backend
 ------------------------------
 
-AutoMOOSE runs simulations either locally or on NERSC Perlmutter, selected by a
-single value in ``config.env``:
-
-.. code-block:: bash
-
-   EXECUTION_BACKEND=local   # development, small 2D cases
-   EXECUTION_BACKEND=hpc     # production, 3D, large meshes, sweeps
-
-The agent pipeline is identical for both; only where MOOSE executes changes.
-See :doc:`execution` for full setup (including NERSC ``sshproxy``
-authentication).
+The backend runs MOOSE as a local process (``MOOSE_EXEC`` in ``config.env``).
+Large batches on NERSC Perlmutter are generated locally, run by a Slurm script
+and scored afterwards; see :doc:`execution`.
 
 Selecting a model backend
 -------------------------

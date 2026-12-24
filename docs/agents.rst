@@ -42,15 +42,18 @@ Execution layer
 ---------------
 
 **Runner** (:math:`f_3`)
-   Executes the simulation on the configured execution backend (local
-   subprocess or HPC/SLURM; see :doc:`execution`), creates a timestamped,
+   Starts MOOSE as a local process (for HPC batches, inputs are generated
+   locally and run by a Slurm script, then scored; see :doc:`execution`),
+   creates a timestamped,
    self-contained run directory, and records a full provenance manifest.
 
 **Reviewer** (:math:`f_4`)
    Attaches a one-sentence language-model reading of the run metrics, opening
    with ``VERDICT: VALID`` or ``VERDICT: INVALID``. It is recorded but does not
-   gate anything; completion is read from the run status and solver log. Correction is handled by the closed-loop recovery module acting
-   on the Skeptic's verdict.
+   gate anything; completion is read from the run status and solver log. The
+   Reviewer runs in the orchestrator, a separate client of the backend.
+   Correction is handled by the recovery module acting on the Skeptic's
+   verdict.
 
 Epistemic layer
 ---------------
@@ -58,7 +61,9 @@ Epistemic layer
 **Visualization** (:math:`f_5`)
    Extracts quantitative observables (e.g. coarsening kinetics, Arrhenius fits)
    from the completed run (deterministic fits) and asks the language model for a
-   short interpretation that does not alter the metrics.
+   short interpretation that does not alter the metrics. It runs after the
+   Skeptic and is given its verdict (v1.1.1), so the interpretation states
+   first when a run is not credible.
 
 **Skeptic** (:math:`f_6`)
    Adversarially tests each completed, successful run against physics-grounded
@@ -67,17 +72,21 @@ Epistemic layer
    monotonicity, asymptotic behavior, parabolic Burke–Turnbull scaling,
    numerical integrity, and cross-run Arrhenius consistency. For conserved
    Cahn–Hilliard dynamics it tests the exact laws of mass conservation and
-   free-energy dissipation, plus coarsening. Each invariant returns a verdict
+   free-energy dissipation, plus coarsening measured from the peak domain count
+   (v1.1.2; S1 tolerance 10⁻⁶ relative drift). Each invariant returns a verdict
    and, on failure, a diagnosis that localizes the likely cause. The Skeptic
    falsifies.
 
 Closed-loop recovery
 --------------------
 
-When the Skeptic falsifies a run for a recoverable reason (for example a
-time-step divergence), ``recovery.py`` classifies the failure and applies a
-bounded correction — such as a time-step cutback
-:math:`\Delta t \leftarrow \alpha\,\Delta t` — before re-running the pipeline.
+When a run fails or the Skeptic falsifies it, ``recovery.py`` (driven by the
+orchestrator's ``orchestrate_with_recovery``) classifies the failure and
+applies one rule before re-running: kinetics not yet asymptotic →
+``end_time`` × 2 (up to 16 000); solver divergence or NaN → initial time step
+÷ 2 and a tighter cutback; spurious nucleation → one more uniform refinement
+and time step ÷ 2; insufficient mesh resolution → ``nx``, ``ny`` × 1.5;
+anything else → no automatic edit. At most three attempts are made.
 Detection is kept separate from correction, and a corrected run is accepted
 only if it re-completes **and** the Skeptic re-admits it. Recovery actions are
 logged, so an automatically corrected run carries an audit trail from prompt
