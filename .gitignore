@@ -82,3 +82,5 @@ runs/
 staging/
 staging_prod/
 validation/
+figure_data/
+exodus_rerun/

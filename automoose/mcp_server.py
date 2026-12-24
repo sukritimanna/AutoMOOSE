@@ -32,7 +32,7 @@ from mcp.types import (
 # ── Config ─────────────────────────────────────────────────────────────────
 AUTOMOOSE_URL = os.environ.get("AUTOMOOSE_URL", "http://localhost:8000")
 SERVER_NAME   = "automoose"
-SERVER_VERSION = "1.1.0"
+SERVER_VERSION = "1.1.1"
 
 # ── Server instance ─────────────────────────────────────────────────────────
 server = Server(SERVER_NAME)

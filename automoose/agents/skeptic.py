@@ -34,6 +34,12 @@ def _load(csv_path):
                 ti = float(row["time"]); gn = float(row["grain_tracker"])
             except (KeyError, ValueError):
                 continue
+            # A grain count of zero is never physical (at least one grain
+            # remains). GrainTracker reports 0 on the first steps of a
+            # LinearizedInterface run before it has populated its feature list;
+            # keeping those rows would read as 0 -> N "nucleation" in T1.
+            if gn <= 0:
+                continue
             t.append(ti); n.append(gn)
     return t, n
 

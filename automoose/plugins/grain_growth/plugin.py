@@ -211,7 +211,9 @@ def plausibility(p: dict):
     (h <= w/2) is required, four (h <= w/4) is recommended. Every task of the
     25-task benchmark satisfies h <= w/4 (largest h/w = 0.19)."""
     errors, warnings = [], []
-    w = float(p["wGB"] if p.get("formulation", "GBEvolution") == "GBEvolution" else p["gbwidth_li"])
+    # Both formulations use the copper GBEvolution material, so the interface
+    # width is wGB for either (the gbwidth_li constant is no longer used).
+    w = float(p["wGB"])
     h = _finest_h(p)
     if h > w / 2:
         errors.append(f"interface under-resolved: finest element {h:.2f} nm > w/2 = {w/2:.2f} nm "
@@ -482,7 +484,7 @@ def generate_input(
     type      = PolycrystalVoronoi
     grain_num = {num_grains}
     rand_seed = {rand_seed}
-    {"int_width = 10" if formulation=="LinearizedInterface" else f"int_width = 7"}
+    int_width = {wGB/2:g}
   []"""
     gt_delay = f"\n    tracking_step = {gt_tracking_step}" if gt_tracking_step > 0 else ""
     gt_uo = f"""  [grain_tracker]
@@ -556,13 +558,16 @@ def generate_input(
 
     # ── Materials ─────────────────────────────────────────────────────────
     if formulation == "LinearizedInterface":
-        # Use the SAME physically-grounded copper GBEvolution material as the
-        # GBEvolution formulation. The native GBEvolution material provides the
-        # L and kappa_op properties the LinearizedInterface kernels require, with
+        # Use the same copper GBEvolution material as the GBEvolution
+        # formulation. GBEvolution declares every property the
+        # LinearizedInterface kernels read (L, kappa_op, mu, gamma_asymm), with
         # MOOSE handling the Arrhenius mobility M(T)=GBmob0*exp(-Q/kT) and the
-        # unit conversion internally. This matches MOOSE's own copper
-        # LinearizedInterface example and replaces the non-physical reduced-unit
-        # placeholders (gbmob=100) that caused immediate solver divergence.
+        # nm/ns unit scaling internally. MOOSE's own LinearizedInterface example
+        # (examples/grain_growth/grain_growth_linearized_interface.i) uses
+        # dimensionless constants (gbmob=100, gbenergy=6, gbwidth=10) with
+        # dt=0.02 and end_time=30; combining those constants with this plugin's
+        # physical-unit time settings (dt~25, end_time~4000) is what made the
+        # v1.0 LinearizedInterface runs diverge.
         materials = f"""[Materials]
   [CuGrGr]
     type     = GBEvolution

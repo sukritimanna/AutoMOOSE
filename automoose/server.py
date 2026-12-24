@@ -19,6 +19,7 @@ try:
 except ImportError:  # run as script from inside automoose/
     from provenance import software_provenance
 from automoose.llm import get_client
+from automoose.agents import skeptic as _skeptic
 
 app = FastAPI(title="AutoMOOSE", version="2.0.0")
 app.add_middleware(CORSMiddleware, allow_origins=["*"],
@@ -106,6 +107,25 @@ def _parse_metrics(run_id: str):
     _runs[run_id]["metrics"] = metrics
     _save(run_id)
 
+def _run_skeptic(run_id: str):
+    """Deterministic physics falsification of a completed run (no LLM)."""
+    r = _runs[run_id]
+    run_dir = r.get("run_dir")
+    if not run_dir:
+        return
+    p = r.get("params", {}) or {}
+    n0 = p.get("num_grains") or p.get("n_grains") or p.get("grain_num")
+    try:
+        if r.get("physics") == "spinodal":
+            v = _skeptic.falsify(run_dir, physics="spinodal")
+        else:
+            v = _skeptic.falsify(run_dir, physics="grain_growth", n0_expected=n0)
+        r["skeptic"] = v
+    except Exception as e:
+        r["skeptic"] = {"credible": None, "skeptic_error": f"{type(e).__name__}: {e}"}
+    _save(run_id)
+
+
 def _generate_narrative(run_id: str):
     """Ask the configured LLM backend (provider-agnostic) for a short
     interpretation of the computed metrics. The narrative never alters them."""
@@ -131,6 +151,13 @@ def _generate_narrative(run_id: str):
     lines = [f"{label}: {metrics.get(key, params.get(key, 'N/A'))}"
              for key, label in ((f, f) if isinstance(f, str) else f for f in fields)]
     user_msg = "Interpret these simulation results:\n" + "\n".join(lines)
+    sk = r.get("skeptic")
+    if sk and sk.get("credible") is not None:
+        user_msg += ("\nSkeptic verdict (binding): " +
+                     ("credible" if sk["credible"] else
+                      "NOT credible, falsified by " + ", ".join(sk.get("falsified_by", []))) +
+                     ". If the run is not credible, say so first and do not present "
+                     "its metrics as physically valid.")
 
     try:
         narrative = get_client().complete(
@@ -244,8 +271,11 @@ def _run_thread(run_id: str, physics: str, params: dict, mpi: int):
 
     _parse_metrics(run_id)
 
-    # Generate narrative for successful runs only
+    # f6 Skeptic, then f5 narration: a completed run is falsified first, and
+    # the interpretation is written knowing the verdict (release v1.1.1;
+    # v1.0 narrated before, and independently of, the Skeptic).
     if _runs[run_id].get("status") == "done":
+        _run_skeptic(run_id)
         _generate_narrative(run_id)
 
     _processes.pop(run_id, None)

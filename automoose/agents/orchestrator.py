@@ -147,6 +147,12 @@ def f6_skeptic(run_id: str, physics: str, params: dict) -> dict:
     task_dir = rec.get("run_dir")
     if not task_dir:
         return {"credible": None, "skeptic_error": "run_dir not in run record"}
+    stored = rec.get("skeptic")           # v1.1.1: the backend runs f6 before f5
+    if stored and stored.get("credible") is not None:
+        return {"credible": stored.get("credible"),
+                "falsified_by": stored.get("falsified_by", []),
+                "skeptic_diagnosis": stored.get("diagnosis", ""),
+                "skeptic_tests": stored.get("tests", {})}
     n0 = (params.get("num_grains") or params.get("n_grains")
           or params.get("grain_num") or params.get("N0"))
     try:
