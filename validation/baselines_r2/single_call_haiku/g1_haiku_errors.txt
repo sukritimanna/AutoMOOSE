@@ -1,0 +1,192 @@
+=== inputs/haiku55_C1_r0.i
+*** ERROR ***
+/global/u1/s/smanna/claude-science-work/chat-8a4258099f31-7a507632/haiku_baseline/inputs/haiku55_C1_r0.i:54.3:
+The following occurred in the Action 'GBEvolution' of type AddMaterialAction.
+
+missing required parameter 'Materials/GBEvolution/type'
+	Doc String: "A string representing the Moose Object that will be built by this Action"
+
+=== inputs/haiku55_C1_r1.i
+*** ERROR ***
+Task add_mesh_generator is not registered to build MooseMesh derived objects
+
+Stack frames: 16
+0: libMesh::print_trace(std::ostream&)
+1: moose::internal::mooseErrorRaw(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, hit::Node const*)
+2: void mooseError<char const (&) [6], std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const (&) [29], std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const (&) [17]>(char const (&) [6], std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const (&) [29], std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const (&) [17])
+=== inputs/haiku55_C1_r2.i
+*** ERROR ***
+/global/u1/s/smanna/claude-science-work/chat-8a4258099f31-7a507632/haiku_baseline/inputs/haiku55_C1_r2.i:110.3:
+missing required parameter 'ICs/gr0_ic/op_index'
+	Doc String: "The index for the current order parameter"
+
+Stack frames: 16
+0: libMesh::print_trace(std::ostream&)
+=== inputs/haiku55_C2_r0.i
+*** ERROR ***
+/global/u1/s/smanna/claude-science-work/chat-8a4258099f31-7a507632/haiku_baseline/inputs/haiku55_C2_r0.i:24.5: section '[Modules/PhaseField/PolycrystalVariables]' does not have an associated Action; you likely misspelled the Action/section name or the app you are running does not support this Action/syntax
+/global/u1/s/smanna/claude-science-work/chat-8a4258099f31-7a507632/haiku_baseline/inputs/haiku55_C2_r0.i:28.5: section '[Modules/PhaseField/PolycrystalICs]' does not have an associated Action; you likely misspelled the Action/section name or the app you are running does not support this Action/syntax
+/global/u1/s/smanna/claude-science-work/chat-8a4258099f31-7a507632/haiku_baseline/inputs/haiku55_C2_r0.i:29.7: section '[Modules/PhaseField/PolycrystalICs/PolycrystalVoronoi]' does not have an associated Action; you likely misspelled the Action/section name or the app you are running does not support this Action/syntax
+/global/u1/s/smanna/claude-science-work/chat-8a4258099f31-7a507632/haiku_baseline/inputs/haiku55_C2_r0.i:35.5: section '[Modules/PhaseField/PolycrystalKernel]' does not have an associated Action; you likely misspelled the Action/section name or the app you are running does not support this Action/syntax
+
+Stack frames: 11
+=== inputs/haiku55_C2_r1.i
+*** ERROR ***
+A 'GBDefinition' is not a registered object.
+
+If you are trying to find this object in a dynamically loaded library, make sure that
+the library can be found either in your "Problem/library_path" parameter or in the
+MOOSE_LIBRARY_PATH environment variable.
+
+=== inputs/haiku55_C2_r2.i
+*** ERROR ***
+A 'PolycrystalOrderParameterIC' is not a registered object.
+
+If you are trying to find this object in a dynamically loaded library, make sure that
+the library can be found either in your "Problem/library_path" parameter or in the
+MOOSE_LIBRARY_PATH environment variable.
+
+=== inputs/haiku55_C3_r0.i
+*** ERROR ***
+/global/u1/s/smanna/claude-science-work/chat-8a4258099f31-7a507632/haiku_baseline/inputs/haiku55_C3_r0.i:25.5: section '[ICs/PolycrystalICs/PolycrystalVoronoi]' does not have an associated Action; you likely misspelled the Action/section name or the app you are running does not support this Action/syntax
+
+Stack frames: 11
+0: libMesh::print_trace(std::ostream&)
+1: moose::internal::mooseErrorRaw(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, hit::Node const*)
+2: void mooseError<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&&)
+=== inputs/haiku55_C3_r1.i
+*** ERROR ***
+/global/u1/s/smanna/claude-science-work/chat-8a4258099f31-7a507632/haiku_baseline/inputs/haiku55_C3_r1.i:30.1: section '[PolycrystalVariables]' does not have an associated Action; you likely misspelled the Action/section name or the app you are running does not support this Action/syntax
+/global/u1/s/smanna/claude-science-work/chat-8a4258099f31-7a507632/haiku_baseline/inputs/haiku55_C3_r1.i:35.1: section '[PolycrystalICs]' does not have an associated Action; you likely misspelled the Action/section name or the app you are running does not support this Action/syntax
+/global/u1/s/smanna/claude-science-work/chat-8a4258099f31-7a507632/haiku_baseline/inputs/haiku55_C3_r1.i:36.3: section '[PolycrystalICs/PolycrystalVoronoiVoidIC]' does not have an associated Action; you likely misspelled the Action/section name or the app you are running does not support this Action/syntax
+/global/u1/s/smanna/claude-science-work/chat-8a4258099f31-7a507632/haiku_baseline/inputs/haiku55_C3_r1.i:41.1: section '[PolycrystalKernels]' does not have an associated Action; you likely misspelled the Action/section name or the app you are running does not support this Action/syntax
+
+Stack frames: 11
+=== inputs/haiku55_C3_r2.i
+*** ERROR ***
+/global/u1/s/smanna/claude-science-work/chat-8a4258099f31-7a507632/haiku_baseline/inputs/haiku55_C3_r2.i:25.5: section '[ICs/PolycrystalICs/PolycrystalVoronoi]' does not have an associated Action; you likely misspelled the Action/section name or the app you are running does not support this Action/syntax
+/global/u1/s/smanna/claude-science-work/chat-8a4258099f31-7a507632/haiku_baseline/inputs/haiku55_C3_r2.i:108.5: Invalid option "initial" in MultiMooseEnum.  Valid options (not case-sensitive) are "XFEM_MARK NONE LINEAR_CONVERGENCE NONLINEAR_CONVERGENCE POSTCHECK TIMESTEP_END TIMESTEP_BEGIN MULTIAPP_FIXED_POINT_END MULTIAPP_FIXED_POINT_BEGIN MULTIAPP_FIXED_POINT_CONVERGENCE CUSTOM TRANSFER".
+
+Stack frames: 11
+0: libMesh::print_trace(std::ostream&)
+1: moose::internal::mooseErrorRaw(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, hit::Node const*)
+=== inputs/haiku55_C4_r0.i
+*** ERROR ***
+Task add_ic is not registered to build Postprocessor derived objects
+
+Stack frames: 16
+0: libMesh::print_trace(std::ostream&)
+1: moose::internal::mooseErrorRaw(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, hit::Node const*)
+2: void mooseError<char const (&) [6], std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const (&) [29], std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const (&) [17]>(char const (&) [6], std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const (&) [29], std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const (&) [17])
+=== inputs/haiku55_C4_r1.i
+*** ERROR ***
+A 'BndsCalc' is not a registered object.
+
+If you are trying to find this object in a dynamically loaded library, make sure that
+the library can be found either in your "Problem/library_path" parameter or in the
+MOOSE_LIBRARY_PATH environment variable.
+
+=== inputs/haiku55_C4_r2.i
+*** ERROR ***
+/global/u1/s/smanna/claude-science-work/chat-8a4258099f31-7a507632/haiku_baseline/inputs/haiku55_C4_r2.i:26.5:
+The following occurred in the InitialCondition 'PolycrystalVoronoiVoidIC' of type PolycrystalVoronoiVoidICAction.
+
+missing required parameter 'ICs/PolycrystalICs/PolycrystalVoronoiVoidIC/bubspac'
+	Doc String: "minimum spacing of bubbles, measured from center to center"
+missing required parameter 'ICs/PolycrystalICs/PolycrystalVoronoiVoidIC/invalue'
+=== inputs/haiku55_C5_r0.i
+*** ERROR ***
+/global/u1/s/smanna/claude-science-work/chat-8a4258099f31-7a507632/haiku_baseline/inputs/haiku55_C5_r0.i:21.1:
+The following occurred in the Problem 'MOOSE Problem' of type FEProblem.
+
+The following material properties are declared on block 0 by multiple materials:
+  Material Property             Material Objects
+  L                             GBEvolution consts 
+=== inputs/haiku55_C5_r1.i
+*** ERROR ***
+A 'FeatureCounter' is not a registered object.
+
+If you are trying to find this object in a dynamically loaded library, make sure that
+the library can be found either in your "Problem/library_path" parameter or in the
+MOOSE_LIBRARY_PATH environment variable.
+
+=== inputs/haiku55_C5_r2.i
+*** ERROR ***
+Task add_material is not registered to build Kernel derived objects
+
+Stack frames: 16
+0: libMesh::print_trace(std::ostream&)
+1: moose::internal::mooseErrorRaw(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, hit::Node const*)
+2: void mooseError<char const (&) [6], std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const (&) [29], std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const (&) [17]>(char const (&) [6], std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const (&) [29], std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const (&) [17])
+=== inputs/haiku55_C6_r0.i
+*** ERROR ***
+/global/u1/s/smanna/claude-science-work/chat-8a4258099f31-7a507632/haiku_baseline/inputs/haiku55_C6_r0.i:28.5: section '[Modules/PhaseField/PolycrystalVariables]' does not have an associated Action; you likely misspelled the Action/section name or the app you are running does not support this Action/syntax
+/global/u1/s/smanna/claude-science-work/chat-8a4258099f31-7a507632/haiku_baseline/inputs/haiku55_C6_r0.i:40.5: section '[ICs/PolycrystalICs/PolycrystalVoronoiIC]' does not have an associated Action; you likely misspelled the Action/section name or the app you are running does not support this Action/syntax
+
+Stack frames: 11
+0: libMesh::print_trace(std::ostream&)
+1: moose::internal::mooseErrorRaw(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, hit::Node const*)
+=== inputs/haiku55_C6_r1.i
+*** ERROR ***
+/global/u1/s/smanna/claude-science-work/chat-8a4258099f31-7a507632/haiku_baseline/inputs/haiku55_C6_r1.i:23.5: parameter 'UserObjects/voronoi/type' supplied multiple times
+/global/u1/s/smanna/claude-science-work/chat-8a4258099f31-7a507632/haiku_baseline/inputs/haiku55_C6_r1.i:86.5: parameter 'UserObjects/voronoi/type' supplied multiple times
+/global/u1/s/smanna/claude-science-work/chat-8a4258099f31-7a507632/haiku_baseline/inputs/haiku55_C6_r1.i:24.5: parameter 'UserObjects/voronoi/grain_num' supplied multiple times
+/global/u1/s/smanna/claude-science-work/chat-8a4258099f31-7a507632/haiku_baseline/inputs/haiku55_C6_r1.i:87.5: parameter 'UserObjects/voronoi/grain_num' supplied multiple times
+/global/u1/s/smanna/claude-science-work/chat-8a4258099f31-7a507632/haiku_baseline/inputs/haiku55_C6_r1.i:25.5: parameter 'UserObjects/voronoi/rand_seed' supplied multiple times
+/global/u1/s/smanna/claude-science-work/chat-8a4258099f31-7a507632/haiku_baseline/inputs/haiku55_C6_r1.i:88.5: parameter 'UserObjects/voronoi/rand_seed' supplied multiple times
+=== inputs/haiku55_C6_r2.i
+*** ERROR ***
+Task add_mesh_generator is not registered to build MooseMesh derived objects
+
+Stack frames: 16
+0: libMesh::print_trace(std::ostream&)
+1: moose::internal::mooseErrorRaw(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, hit::Node const*)
+2: void mooseError<char const (&) [6], std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const (&) [29], std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const (&) [17]>(char const (&) [6], std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const (&) [29], std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const (&) [17])
+=== inputs/haiku55_C7_r0.i
+*** ERROR ***
+/global/u1/s/smanna/claude-science-work/chat-8a4258099f31-7a507632/haiku_baseline/inputs/haiku55_C7_r0.i:28.5: section '[ICs/PolycrystalICs/PolycrystalVoronoiIC]' does not have an associated Action; you likely misspelled the Action/section name or the app you are running does not support this Action/syntax
+
+Stack frames: 11
+0: libMesh::print_trace(std::ostream&)
+1: moose::internal::mooseErrorRaw(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, hit::Node const*)
+2: void mooseError<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&&)
+=== inputs/haiku55_C7_r1.i
+*** ERROR ***
+/global/u1/s/smanna/claude-science-work/chat-8a4258099f31-7a507632/haiku_baseline/inputs/haiku55_C7_r1.i:23.5: section '[Modules/PhaseField/GBEvolution]' does not have an associated Action; you likely misspelled the Action/section name or the app you are running does not support this Action/syntax
+/global/u1/s/smanna/claude-science-work/chat-8a4258099f31-7a507632/haiku_baseline/inputs/haiku55_C7_r1.i:35.5: section '[ICs/PolycrystalICs/PolycrystalVoronoi]' does not have an associated Action; you likely misspelled the Action/section name or the app you are running does not support this Action/syntax
+
+Stack frames: 11
+0: libMesh::print_trace(std::ostream&)
+1: moose::internal::mooseErrorRaw(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, hit::Node const*)
+=== inputs/haiku55_C7_r2.i
+*** ERROR ***
+/global/u1/s/smanna/claude-science-work/chat-8a4258099f31-7a507632/haiku_baseline/inputs/haiku55_C7_r2.i:31.5: section '[ICs/PolycrystalICs/PolycrystalVoronoiIC]' does not have an associated Action; you likely misspelled the Action/section name or the app you are running does not support this Action/syntax
+
+Stack frames: 11
+0: libMesh::print_trace(std::ostream&)
+1: moose::internal::mooseErrorRaw(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, hit::Node const*)
+2: void mooseError<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&&)
+=== inputs/haiku55_C8_r0.i
+*** ERROR ***
+Task add_ic is not registered to build Postprocessor derived objects
+
+Stack frames: 17
+0: libMesh::print_trace(std::ostream&)
+1: moose::internal::mooseErrorRaw(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, hit::Node const*)
+2: void mooseError<char const (&) [6], std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const (&) [29], std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const (&) [17]>(char const (&) [6], std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const (&) [29], std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const (&) [17])
+=== inputs/haiku55_C8_r1.i
+*** ERROR ***
+A 'ElementIntegralGrainTracker?' is not a registered object.
+
+If you are trying to find this object in a dynamically loaded library, make sure that
+the library can be found either in your "Problem/library_path" parameter or in the
+MOOSE_LIBRARY_PATH environment variable.
+
+=== inputs/haiku55_C8_r2.i
+*** ERROR ***
+Task add_ic is not registered to build Postprocessor derived objects
+
+Stack frames: 16
+0: libMesh::print_trace(std::ostream&)
+1: moose::internal::mooseErrorRaw(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, hit::Node const*)
+2: void mooseError<char const (&) [6], std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const (&) [29], std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const (&) [17]>(char const (&) [6], std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const (&) [29], std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const (&) [17])

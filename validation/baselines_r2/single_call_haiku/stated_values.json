@@ -1,0 +1,467 @@
+[
+ {
+  "model": "haiku55",
+  "task": "C1",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   450.0
+  ],
+  "Nfound": [
+   20.0
+  ],
+  "out": 6634
+ },
+ {
+  "model": "haiku55",
+  "task": "C2",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   475.0
+  ],
+  "Nfound": [
+   20.0
+  ],
+  "out": 6697
+ },
+ {
+  "model": "haiku55",
+  "task": "C3",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   500.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 7412
+ },
+ {
+  "model": "haiku55",
+  "task": "C4",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   525.0
+  ],
+  "Nfound": [
+   50.0,
+   50.0
+  ],
+  "out": 6674
+ },
+ {
+  "model": "haiku55",
+  "task": "C5",
+  "rep": 0,
+  "T": true,
+  "N": false,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": false,
+  "Tfound": [
+   550.0
+  ],
+  "Nfound": [],
+  "out": 6429
+ },
+ {
+  "model": "haiku55",
+  "task": "C6",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   500.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 8427
+ },
+ {
+  "model": "haiku55",
+  "task": "C7",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   450.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 9449
+ },
+ {
+  "model": "haiku55",
+  "task": "C8",
+  "rep": 0,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   525.0,
+   525.0
+  ],
+  "Nfound": [
+   100.0,
+   100.0
+  ],
+  "out": 7205
+ },
+ {
+  "model": "haiku55",
+  "task": "C1",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   450.0
+  ],
+  "Nfound": [
+   20.0,
+   20.0
+  ],
+  "out": 6486
+ },
+ {
+  "model": "haiku55",
+  "task": "C2",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   475.0,
+   475.0
+  ],
+  "Nfound": [
+   20.0
+  ],
+  "out": 8913
+ },
+ {
+  "model": "haiku55",
+  "task": "C3",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   500.0,
+   500.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 8937
+ },
+ {
+  "model": "haiku55",
+  "task": "C4",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   525.0,
+   525.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 7873
+ },
+ {
+  "model": "haiku55",
+  "task": "C5",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   550.0,
+   550.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 6292
+ },
+ {
+  "model": "haiku55",
+  "task": "C6",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   500.0,
+   500.0
+  ],
+  "Nfound": [
+   100.0,
+   100.0
+  ],
+  "out": 6510
+ },
+ {
+  "model": "haiku55",
+  "task": "C7",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   450.0
+  ],
+  "Nfound": [
+   100.0,
+   100.0
+  ],
+  "out": 6150
+ },
+ {
+  "model": "haiku55",
+  "task": "C8",
+  "rep": 1,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   525.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 7793
+ },
+ {
+  "model": "haiku55",
+  "task": "C1",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   450.0
+  ],
+  "Nfound": [
+   20.0
+  ],
+  "out": 11691
+ },
+ {
+  "model": "haiku55",
+  "task": "C2",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   475.0
+  ],
+  "Nfound": [
+   20.0
+  ],
+  "out": 13219
+ },
+ {
+  "model": "haiku55",
+  "task": "C3",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   500.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 5461
+ },
+ {
+  "model": "haiku55",
+  "task": "C4",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   525.0,
+   525.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 9542
+ },
+ {
+  "model": "haiku55",
+  "task": "C5",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": false,
+  "per": true,
+  "all": false,
+  "Tfound": [
+   550.0
+  ],
+  "Nfound": [
+   50.0
+  ],
+  "out": 5534
+ },
+ {
+  "model": "haiku55",
+  "task": "C6",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   500.0
+  ],
+  "Nfound": [
+   100.0
+  ],
+  "out": 4543
+ },
+ {
+  "model": "haiku55",
+  "task": "C7",
+  "rep": 2,
+  "T": true,
+  "N": true,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": true,
+  "Tfound": [
+   450.0
+  ],
+  "Nfound": [
+   100.0,
+   100.0
+  ],
+  "out": 8626
+ },
+ {
+  "model": "haiku55",
+  "task": "C8",
+  "rep": 2,
+  "T": true,
+  "N": false,
+  "dim": true,
+  "gbe": true,
+  "vor": true,
+  "per": true,
+  "all": false,
+  "Tfound": [
+   525.0
+  ],
+  "Nfound": [],
+  "out": 7851
+ }
+]

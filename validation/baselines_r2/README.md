@@ -3,3 +3,4 @@
 - `tutorial_substitution/` and `g1/`: added from the Perlmutter G1 run (g1_out.tgz).
 - `codex_pilot/`: Codex CLI coding-agent pilot on 5 benchmark tasks (codex_out.tgz).
 - Architect (Qwen2.5-32B) plans are in `../planning/`.
+- `single_call_haiku/`: Claude Haiku 5.5 (claude-haiku-5-5), same protocol (8 core tasks x 3 repeats), with its MOOSE parse check (0/24 strict and lenient; tutorial control passes).
