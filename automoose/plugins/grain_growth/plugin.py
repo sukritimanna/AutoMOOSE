@@ -319,6 +319,8 @@ def _outputs_block(p, run_name):
     parts = [f"  file_base = {run_name}", "  csv       = true"]
     if p.get("use_nemesis", False):
         parts.append("  nemesis = true")
+    else:
+        parts.append("  exodus    = true")
     if p.get("use_checkpoint", False):
         parts.append("  checkpoint = true")
     parts.append("  [console]\n    type = Console\n  []")

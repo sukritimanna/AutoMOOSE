@@ -1,6 +1,14 @@
 Changelog
 =========
 
+v1.1.3 (2026-12)
+----------------
+
+- Grain-growth plugin: the input writes Exodus field output
+  (``exodus = true``), or Nemesis output when ``use_nemesis`` is set.
+  No change to the physics or solver settings.
+- Regression tests (``tests/test_v113_exodus.py``).
+
 v1.1.2 (2026-12)
 ----------------
 
