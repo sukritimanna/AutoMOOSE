@@ -229,17 +229,32 @@ Full documentation is available at **[automoose.readthedocs.io](https://automoos
 
 ## Citation
 
-If you use AutoMOOSE in your research, please cite:
+If you use AutoMOOSE in your research, please cite both papers:
+
+1. S. Manna, H. Chan and S. K. R. S. Sankaranarayanan, "AutoMOOSE: An Agentic AI for Autonomous Phase-Field Simulation", *Digital Discovery* (in revision, 2026); preprint [arXiv:2603.20986](https://arxiv.org/abs/2603.20986).
+2. S. Manna, H. Chan and S. K. R. S. Sankaranarayanan, "AutoMOOSE: Use Case and Logical Views of Agentic Phase-Field Simulation Software", *Software Impacts* (under review, 2026).
 
 ```bibtex
 @article{manna2026automoose,
-  title   = {AutoMOOSE: an agentic AI for autonomous phase-field simulation},
-  author  = {Manna, Sukriti and Chan, Henry and Sankaranarayanan, Subramanian},
+  title         = {{AutoMOOSE}: An Agentic {AI} for Autonomous Phase-Field Simulation},
+  author        = {Manna, Sukriti and Chan, Henry and Sankaranarayanan, Subramanian K. R. S.},
+  journal       = {Digital Discovery},
+  year          = {2026},
+  note          = {In revision},
+  eprint        = {2603.20986},
+  archivePrefix = {arXiv}
+}
+
+@article{manna2026automoose_software,
+  title   = {{AutoMOOSE}: Use Case and Logical Views of Agentic Phase-Field Simulation Software},
+  author  = {Manna, Sukriti and Chan, Henry and Sankaranarayanan, Subramanian K. R. S.},
+  journal = {Software Impacts},
   year    = {2026},
-  eprint  = {2603.20986},
-  note    = {Preprint: arXiv:2603.20986}
+  note    = {Under review}
 }
 ```
+
+The version described in both papers is release v1.1.2 (tag `v1.1.2`, commit `4e45a0f`).
 
 ---
 
